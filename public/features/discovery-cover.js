@@ -6,7 +6,7 @@ function DiscoveryCover({shops,selectShop,onBrowse,onMap,active=true,paused=fals
   return h('header',{className:'night-cover gem-cover field-cover','data-gem-motion':paused?'paused':'running'},
     h(NightScene,{paused,active,forceMotion}),
     h('div',{className:'gem-cover-art','aria-hidden':true},
-      h('img',{src:'/images/alley-gem-cover.png',alt:'',width:1672,height:941,fetchPriority:'high'}),
+      h('img',{src:'/images/coupon-alley-cover.jpg',alt:'',width:1672,height:941,fetchPriority:'high'}),
       h('span',{className:'gem-cover-glint'}),
       ...Array.from({length:5},(_,i)=>h('span',{key:i,className:'gem-sparkle sparkle-'+(i+1)}))),
     h('div',{className:'night-cover-inner'},
