@@ -16,7 +16,6 @@
 .gem-profile .shop-visit-links {gap: 10px 24px; padding-bottom: 28px; border-bottom: 1px solid var(--border)}
 .gem-profile .shop-visit-links > p {flex-basis: 100%; font-size: 16px; line-height: 1.8}
 .gem-profile .coupon-shortcut {font-size: 14px; font-weight: 500; border-color: var(--green)}
-.gem-profile .coupon-shortcut span {display: none}
 .gem-profile > .button.text:first-child {font-size: 14px; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 5px}
 .gem-profile > .gem-note, .gem-profile > .entrance, .gem-profile > .partner-coupons,
 .gem-profile > .shop-location, .gem-profile > article.gem-note {
@@ -96,8 +95,8 @@
 .account-panel summary {cursor: pointer; min-height: 44px; padding-block: 10px}
 .account-panel p, .page.detail p {line-height: 1.85}
 .page.detail {max-width: 960px; margin-block: 40px 70px}
-.page.detail .shop-art, .coupon-preview, .exchange-grid > div, .issued-code {border-radius: 2px}
-.page.detail .coupon-preview, .exchange-grid > div, .issued-code {background: #e9ede7}
+.page.detail .shop-art, .coupon-preview, .exchange-grid > div {border-radius: 2px}
+.page.detail .coupon-preview, .exchange-grid > div {background: #e9ede7}
 .swap-card .badge {border-radius: 2px; font-weight: 500; font-size: 13px}
 .swap-card .swap-head h2 {font-family: var(--serif); font-size: 25px; font-weight: 500}
 .swap-card .swap-message {font-size: 16px; line-height: 1.8}
@@ -133,7 +132,6 @@
 .shop-section .shop-content h3 {font-size: 29px; font-weight: 400; margin: 9px 0; line-height: 1.45}
 .shop-section .shop-content .meta {font-size: 13px; font-weight: 500; letter-spacing: .04em}
 .shop-section .shop-content .benefit {font-size: 15px; line-height: 1.8; padding: 0; color: var(--muted)}
-.shop-section .card-arrow {display: none}
 
 /* 지도 검색은 기존 목록/지도 배치를 유지한다. */
 .map-explorer, .map-sidebar, .map-search-panel {background: var(--paper); border-color: var(--border)}
@@ -142,9 +140,6 @@
 .map-explorer .map-search-panel > p {font-size: 14px; color: var(--muted)}
 .map-explorer .map-search-form {border: 1px solid var(--ink); border-radius: 2px; background: var(--card)}
 .map-explorer .map-search-form button {background: var(--ink); font-weight: 500}
-.map-explorer .map-district-field select {border-radius: 2px; border-color: var(--border); background: var(--card); font-size: 15px; min-height: 44px}
-.map-explorer .map-category-chips button {border-radius: 2px; min-height: 44px; background: transparent; border-color: var(--border); color: var(--muted)}
-.map-explorer .map-category-chips button[aria-pressed=true] {background: var(--ink); border-color: var(--ink); color: #fff}
 .map-explorer .map-results-heading {border-color: var(--border)}
 .map-explorer .map-results-heading {padding-inline: 24px}
 .map-explorer .map-results-heading button {font-size: 14px; min-height: 44px}
@@ -156,14 +151,6 @@
 .map-explorer .map-result-copy > strong {font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink)}
 .map-explorer .map-result-meta, .map-explorer .map-result-reason, .map-explorer .map-result-status {color: var(--muted)}
 .map-explorer .map-result-status {font-size: 13px}
-.map-explorer .map-location-toolbar {border-radius: 2px; border-color: var(--border); background: #fffefaF5; box-shadow: 0 3px 14px #202c3610}
-.map-explorer .map-location-toolbar strong {font-weight: 500; color: var(--ink)}
-.map-explorer .map-selected-card {border-radius: 3px; border-color: var(--border); background: #fffefaf7; box-shadow: 0 5px 24px #202c3617}
-.map-explorer .map-selected-card h2 {font-weight: 400; font-size: 31px}
-.map-explorer .map-selected-card > p {color: var(--muted); font-size: 14px}
-.map-explorer .map-selected-actions button, .map-explorer .map-selected-actions a {border-radius: 2px; min-height: 44px; font-weight: 500}
-.map-explorer .map-selected-actions button {background: var(--ink); border-color: var(--ink)}
-.map-explorer .map-selected-actions a {border-color: #adbbb1; color: var(--ink)}
 .map-explorer .map-empty, .map-explorer .map-results-list > .empty {border-radius: 2px; border-color: var(--border); background: var(--card)}
 
 @media (max-width: 900px) {
@@ -203,8 +190,6 @@
   .shop-section .shop-content .benefit {font-size: 14px}
   .map-explorer .map-search-panel {padding: 22px 18px 18px}
   .map-explorer .map-search-panel h1 {font-size: 29px}
-  .map-explorer .map-selected-card {border-radius: 0; box-shadow: none; background: var(--paper); padding: 22px 18px}
-  .map-explorer .map-selected-card h2 {font-size: 28px}
   .map-explorer .map-results-heading {padding-inline: 18px}
   .map-explorer .map-result {padding: 20px 18px; gap: 16px}
 }

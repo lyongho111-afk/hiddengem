@@ -25,6 +25,11 @@
 .activity-page>h1 {padding-bottom:12px;border-bottom:1px solid var(--green)}
 .activity-section {margin:20px 0 34px}
 .activity-section>h2 {margin:0 0 14px}
+.stamp-counter {max-width:42rem}
+.stamp-counter .gem-form :is(h3,p) {margin:0}
+.stamp-counter .gem-form input,.stamp-counter .gem-form select {width:100%;min-width:0}
+.stamp-benefit-edit {margin-top:24px}
+.stamp-benefit-edit summary {padding:12px 0;font-size:1rem;cursor:pointer}
 .activity-section .swaps-list {margin-top:14px}
 .activity-page strong {overflow-wrap:anywhere}
 .shop-section h1 {font-family:var(--serif);font-size:clamp(30px,5vw,48px);margin:0}
@@ -37,7 +42,6 @@
   gap: 30px;
 }
 .activity-overview > .activity-section {min-width: 0}
-.activity-visit-intro {margin-bottom: 14px; color: var(--muted)}
 .activity-visit .field {min-width: 0}
 .activity-visit select {width: 100%; min-width: 0; max-width: 100%}
 .activity-visit .access-record {grid-template-columns: minmax(0, 1fr)}

@@ -1,4 +1,10 @@
-async function handlePartnerships({ db, room, shop, catalog, path, body, write }) {
+async function handlePartnerships({ db, room, author, shop, catalog, path, body, write }) {
+  if (write && path === '/api/swaps/benefit') {
+    if (!shop || shop.id !== body.shopId) return fail('연결된 가게의 점주만 제휴 혜택을 등록할 수 있어요.',403);
+    if (!isText(body.benefit,80)) return fail('제휴 혜택을 1~80자로 입력해 주세요.');
+    const updated = await db.prepare("UPDATE ownership_requests SET benefit=? WHERE room=? AND shop_id=? AND member_id=? AND status='approved'").bind(body.benefit.trim(),room,shop.id,author).run();
+    return updated.meta.changes ? json({ok:true}) : fail('점주 연결 상태를 확인해 주세요.',403);
+  }
   if (path === '/api/swaps' && !write) {
     if (!shop) return json([]);
     const {results} = await db.prepare('SELECT p.*, (SELECT count(*) FROM visitor_coupons c WHERE c.proposal_id=p.id AND c.target_shop=? AND c.used_at IS NOT NULL) AS redeemed FROM proposals p WHERE room=? AND (sender=? OR receiver=?) ORDER BY id DESC').bind(shop.id,room,shop.id,shop.id).all();
@@ -12,6 +18,7 @@ async function handlePartnerships({ db, room, shop, catalog, path, body, write }
   if (write && path === '/api/swaps') {
     const partner = catalog.find(s => s.id === body.shopId);
     if (!shop || !partner?.claimed || shop.district !== partner.district || shop.category === partner.category) return fail('같은 동네의 제휴 가능 가게에 제안할 수 있어요.');
+    if (!shop.benefit.trim() || !partner.benefit.trim()) return fail('두 가게 모두 제휴 혜택을 등록한 뒤 제안할 수 있어요.',409);
     const msg = body.message ?? '';
     if (typeof msg !== 'string' || msg.length>200) return fail('메시지는 200자 이내로 입력해 주세요.');
     const result = await db.prepare('INSERT OR IGNORE INTO proposals(room,sender,receiver,message) VALUES(?,?,?,?)').bind(room,shop.id,partner.id,msg.trim()).run();
@@ -19,7 +26,8 @@ async function handlePartnerships({ db, room, shop, catalog, path, body, write }
   }
   const accept = path.match(/^\/api\/swaps\/(\d+)\/accept$/);
   if (write && accept && shop) {
-    const result = await db.prepare("UPDATE proposals SET status='accepted' WHERE room=? AND id=? AND receiver=? AND status='pending'").bind(room,Number(accept[1]),shop.id).run();
+    const result = await db.prepare(`UPDATE proposals SET status='accepted' WHERE room=? AND id=? AND receiver=? AND status='pending'
+      AND 2=(SELECT count(*) FROM ownership_requests c WHERE c.room=proposals.room AND c.shop_id IN (proposals.sender,proposals.receiver) AND c.status='approved' AND trim(c.benefit)<>'')`).bind(room,Number(accept[1]),shop.id).run();
     return result.meta.changes ? json({ok:true}) : fail('내 가게가 받은 대기 중 제안만 수락할 수 있어요.',409);
   }
   return fail('요청을 찾을 수 없어요.',404);

@@ -1,0 +1,64 @@
+.my-coupons > .issued-coupons { margin:0 0 26px; padding:0; border-top:0; }
+.issued-ticket { overflow-wrap: anywhere; }
+.issued-coupons .wallet-ticket.issued-ticket { margin:12px 0; padding:16px; border:1px solid var(--border); border-radius:var(--t-radius); background:var(--card); }
+.issued-coupons .issued-ticket > p { padding:0; }
+.issued-ticket header { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; }
+.issued-ticket .coupon-state { color:var(--t-accent); font-size:.9rem; font-weight:600; }
+.issued-ticket .coupon-benefit { margin:10px 0; font-weight:650; color:var(--ink); }
+.coupon-facts { margin:12px 0; }
+.coupon-facts > div { display:grid; grid-template-columns:4.7em minmax(0,1fr); gap:10px; padding:6px 0; border-top:1px solid var(--border); }
+.coupon-facts dt { color:var(--muted); }
+.coupon-facts dd { margin:0; overflow-wrap:anywhere; }
+.coupon-qr-toggle,.coupon-qr-image a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1px solid var(--t-btn); border-radius:var(--t-btn-radius); font:inherit; cursor:pointer; }
+.coupon-qr-toggle { background:var(--t-btn); color:var(--t-btn-fg); }
+.coupon-qr-image { display:grid; justify-items:center; gap:4px; margin:14px 0; padding:16px; border:1px solid var(--border); background:var(--card); text-align:center; }
+.coupon-qr-image img { display:block; width:min(100%,300px); height:auto; image-rendering:pixelated; background:white; }
+.coupon-qr-image span { color:var(--muted); font-size:.875rem; }
+.coupon-qr-image strong { font:600 1rem/1.5 monospace; letter-spacing:.025em; }
+.coupon-qr-image a { margin-top:8px; background:var(--card); color:var(--ink); text-decoration:none; }
+.coupon-wallet-hint { margin:0 0 16px; color:var(--muted); line-height:1.65; }
+.coupon-scan-actions,.coupon-manual { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+.coupon-scanner,.coupon-review { margin:18px 0; }
+.coupon-camera { display:block; width:min(100%,480px); margin-top:12px; height:auto; background:#201b17; }
+.coupon-manual label { display:grid; gap:6px; max-width:100%; }
+.coupon-manual input { min-width:0; min-height:44px; padding:8px 12px; color:var(--ink); background:var(--card); border:1px solid var(--border); border-radius:var(--t-radius); font:inherit; }
+.coupon-feedback,.coupon-review { padding:14px 16px; color:var(--ink); border:1px solid var(--border); background:var(--card); }
+.coupon-review .button { margin:8px 8px 0 0; }
+.practice-page { min-height:100vh; background:var(--paper); color:var(--ink); }
+.practice-brand { border-bottom:1px solid var(--border); padding:14px max(18px,calc((100% - 880px)/2)); }
+.practice-brand a { color:var(--ink); font-family:var(--font-serif,serif); font-size:1.4rem; text-decoration:none; white-space:nowrap; }
+.practice-shell { max-width:880px; margin:0 auto; padding:clamp(28px,6vw,64px) 18px 48px; box-sizing:content-box; }
+.practice-shell h1 { margin:0; font-family:var(--font-serif,serif); font-size:clamp(2.25rem,7vw,4.25rem); font-weight:500; line-height:1.16; letter-spacing:-.055em; }
+.practice-shell h2,.practice-shell h3 { margin:0; line-height:1.35; }
+.practice-note { margin:12px 0 28px; color:var(--muted); line-height:1.65; }
+.practice-panel { border:1px solid var(--border); background:var(--card); padding:clamp(16px,4vw,36px); }
+.practice-panel p,.practice-panel .coupon-scanner { margin:0; }
+.practice-menu,.coupon-share-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.practice-panel nav.practice-menu { margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+.practice-menu a,.practice-secondary-link,.coupon-share-actions button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; box-sizing:border-box; padding:6px 14px; background:var(--card); border:1px solid var(--border); border-radius:var(--t-btn-radius); color:var(--ink); font:inherit; text-decoration:none; cursor:pointer; }
+.practice-menu a[aria-current] { background:var(--t-btn); color:var(--t-btn-fg); border-color:var(--t-btn); }
+.practice-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0; margin:5px 0; border:0; min-width:0; }
+.practice-ticket-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.practice-ticket-heading p { font-size:.95rem; color:var(--muted); }
+.practice-status { display:inline-flex; padding:5px 10px; color:var(--ink); background:var(--paper); border:1px solid var(--border); font-size:.9rem; }
+.practice-secondary-link { justify-self:start; }
+.coupon-share-actions { justify-content:center; margin-top:8px; }
+.coupon-share-actions a { margin:0; }
+.coupon-qr-image small { color:var(--muted); line-height:1.5; }
+.coupon-qr-image input { width:100%; }
+.coupon-practice-form,.coupon-practice-result { display:grid; align-items:start; gap:12px; }
+.coupon-practice-form > .button,.coupon-practice-result > .button { justify-self:start; }
+.coupon-practice-form label,.coupon-money label { display:grid; gap:5px; min-width:0; }
+.coupon-practice-form input,.coupon-practice-form select,.coupon-money input { width:100%; min-width:0; min-height:44px; padding:8px 10px; color:var(--ink); background:var(--card); border:1px solid var(--border); border-radius:var(--t-radius); font:inherit; }
+.coupon-practice-result .coupon-qr-image { margin:0; }
+.coupon-practice-issued { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); align-items:start; gap:16px; }
+.coupon-practice-issued .coupon-facts { margin:0; }
+.practice-panel .coupon-feedback { margin:8px 0; }
+@media(max-width:580px) {
+  .practice-inputs,.coupon-practice-issued { grid-template-columns:1fr; }
+  .practice-shell { padding-left:14px; padding-right:14px; }
+  .practice-brand { padding-left:14px; }
+}
+.coupon-money { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:12px; min-width:0; margin:12px 0; padding:12px; border:1px solid var(--border); }
+.coupon-money legend { padding:0 4px; color:var(--muted); }
+.coupon-money .coupon-payable { grid-column:1/-1; margin:0; }

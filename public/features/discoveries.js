@@ -3,13 +3,12 @@ import { readPhoto, PhotoField } from "../shared/photos.js";
 import { api } from "../shared/api.js";
 import { ClaimShop } from "./shop-claims.js";
 import {categories} from "./shops.js";
-import { accessFields, AccessReports } from "./accessibility.js";
-import { PartnerCoupons } from "./coupons.js";
+import { AccessReports } from "./accessibility.js";
+import { PartnerCoupons, partnerOffers } from "./coupons.js";
 import { DiscoveryCover } from "./discovery-cover.js";
 import { ShopLocation } from "./shop-location.js";
 import {VisitGuide} from './discovery-guide.js';
 import { ShopSummary, RelatedShops } from './shop-guide.js';
-import { shopLocation } from '../shared/shop-location.js';
 import { useEditorialMotion } from './editorial-motion.js';
 import { ShopBusinessInfo, ShopMenu, ShopInformationEditor } from './shop-information.js';
 import { Participation } from './participation.js';
@@ -31,23 +30,70 @@ function RecommendationForm({shops,shop,post,onWrite,refreshGems,refreshShops,cl
     inputField('한 줄 추천','headline',65,post?.headline),inputField('왜 숨은 보석인가요?','reason',500,post?.reason,true),
     h(PhotoField),h('div',{className:'gem-actions'},h(Button,{type:'submit',disabled:busy},'추천 저장'),h(Button,{variant:'secondary',onClick:close},'닫기')));
 }
-function ReactionButton({p,onWrite,refreshGems,busy,kind,label,pressed,className='react-chip',accessibleLabel}){
-  return h('button',{className,type:'button',disabled:busy,'aria-pressed':!!pressed,'aria-label':accessibleLabel,onClick:()=>onWrite(async()=>{
+function ReactionButton({p,onWrite,refreshGems,busy,kind,label,pressed}){
+  return h('button',{className:'react-chip',type:'button',disabled:busy,'aria-pressed':!!pressed,onClick:()=>onWrite(async()=>{
     await api(p.shop_card?'/gems/shop/react':'/gems/react',p.shop_card
       ?{shopId:p.shop_id,kind,on:!pressed}:{id:p.id,kind,on:!pressed});
     await refreshGems();
   })},label);
 }
-function ReactionButtons({p,hideSave=false,...props}){
+function ReactionButtons({p,...props}){
   return h('div',{className:'gem-actions'},
-    hideSave && h('span', {className:'story-save-count'}, '가보고 싶어요 '+p.want),
-    !hideSave && h(ReactionButton,{...props,p,kind:'want',label:'가보고 싶어요 '+p.want,pressed:p.saved}),
+    h(ReactionButton,{...props,p,kind:'want',label:'가보고 싶어요 '+p.want,pressed:p.saved}),
     h(ReactionButton,{...props,p,kind:'visited',label:'저도 가봤어요 '+p.visited,pressed:p.been}));
 }
+const photoThemes = {
+  '음식점': {image:'editorial-jeon.jpg', alt:'철판 위에서 노릇하게 익는 전'},
+  '옷수선': {image:'atelier.jpg', alt:'수선 작업대 위의 재봉틀과 옷감'},
+  '책방': {image:'bookshop.jpg', alt:'책이 빼곡하게 꽂힌 동네 서가'},
+  '카페': {image:'editorial-coffee.jpg', alt:'드리퍼에 물을 붓는 바리스타의 손'}
+};
+const collageSlots = [
+  ['음식점','center'], ['옷수선','sewing'], ['책방','books'], ['카페','coffee']
+];
+const detailPhotos = [
+  ['one','editorial-thread.jpg'], ['two','editorial-pages.jpg'], ['three','editorial-beans.jpg']
+];
+
+function ShopPhoto({shop, post, slot, selectShop}) {
+  const theme=photoThemes[shop.category] || {image:'alley-cover.jpg', alt:'저녁의 동네 골목'};
+  const [failed,setFailed]=useState('');
+  const photo=post.photo && post.photo!==failed ? post.photo : '';
+  return h('button',{type:'button', className:'collage-photo'+(slot?' collage-'+slot:''),
+    onClick:()=>selectShop(shop),'aria-label':shop.name+' 상세 보기'},
+    h('span',{className:'collage-picture'},h('img',{
+      src:photo||'/images/'+theme.image, alt:photo?shop.name+' 추천 사진':'업종 이미지 · '+theme.alt,
+      loading:'lazy', decoding:'async', onError:photo?()=>setFailed(photo):undefined
+    })),
+    h('span',{className:'collage-caption'},h('small',null,shop.district+' · '+shop.category),h('strong',null,shop.name)));
+}
+
+function ShopCollage({entries,query,selectShop,clearSearch,sectionRef}) {
+  const featured=[], rest=entries.slice();
+  if (!query && entries.length>=collageSlots.length) {
+    for (const [category,slot] of collageSlots) {
+      const index=rest.findIndex(entry=>entry.shop.category===category);
+      if(index>=0) featured.push({...rest.splice(index,1)[0],slot});
+    }
+  }
+  const staged=featured.length===collageSlots.length;
+  const results=staged?rest:entries;
+  return h('section',{className:'shop-collection',ref:sectionRef,tabIndex:-1,'aria-label':'가게 사진 둘러보기'},
+    query && h('div',{className:'collage-query'},h('p',{role:'status'},'“'+query+'” 검색 결과 '+entries.length+'곳'),
+      h('button',{type:'button',onClick:clearSearch},'검색 지우기')),
+    staged && h('div',{className:'collage-stage'},
+      featured.map(entry=>h(ShopPhoto,{key:entry.shop.id,...entry,selectShop})),
+      detailPhotos.map(([position,file])=>h('img',{key:file,className:'collage-detail detail-'+position,src:'/images/'+file,
+        alt:'','aria-hidden':true,loading:'lazy',decoding:'async'}))),
+    results.length>0 && h('div',{className:staged?'collage-extras':'collage-results'},
+      results.map(entry=>h(ShopPhoto,{key:entry.shop.id,...entry,selectShop}))),
+    !entries.length && h('p',{className:'collage-empty'},query?'다른 가게 이름이나 동네, 메뉴로 검색해 보세요.':'아직 등록된 가게가 없어요.'));
+}
+
 function DiscoveryFeed(props){
   const {gems,shops,selectShop,onWrite}=props;
-  const [filter,setFilter]=useState('전체'),[district,setDistrict]=useState(''),[category,setCategory]=useState(''),[query,setQuery]=useState(''),[form,setForm]=useState(false);
-  const [condition,setCondition]=useState('');
+  const [query,setQuery]=useState(''),[form,setForm]=useState(false);
+  const [searchText,setSearchText]=useState('');
   const motionRoot=React.useRef(null);
   const [motionPreference,setMotionPreference]=useState(null);
   const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -65,7 +111,10 @@ function DiscoveryFeed(props){
     feedHeading.current.focus({preventScroll:true});
     feedHeading.current.scrollIntoView({block:'start'});
   }
-  function resetFilters(){setFilter('전체');setDistrict('');setCategory('');setQuery('');setCondition('');}
+  function showDirectory(term){
+    setQuery(term);setSearchText(term);
+    browseRecommendations();
+  }
   function openRecommendation(){
     onWrite(async()=>{setForm(true);requestAnimationFrame(()=>{
       const target=motionRoot.current?.querySelector('.gem-form');
@@ -73,58 +122,32 @@ function DiscoveryFeed(props){
       target?.querySelector('select,input')?.focus({preventScroll:true});
     });});
   }
-  const notes=gems.access||[];
-  const store=id=>shops.find(s=>s.id===id);
   const normalizedQuery=query.trim().toLowerCase();
-  const posts=(gems.cards||[]).filter(p=>store(p.shop_id) && (!district || store(p.shop_id).district===district) &&
-    (!category || store(p.shop_id).category===category) &&
-    (!normalizedQuery || [store(p.shop_id).name,store(p.shop_id).district,store(p.shop_id).category,store(p.shop_id).description,...(store(p.shop_id).business?.menu||[]).map(item=>item.name),...gems.posts.filter(post=>post.shop_id===p.shop_id).flatMap(post=>[post.headline,post.reason])].some(value=>String(value||'').toLowerCase().includes(normalizedQuery))) &&
-    (filter!=='저장한 곳'||p.saved) && (!condition||notes.some(r=>r.shop_id===p.shop_id && Object.values(r.details).includes(condition))));
-  if(filter==='관심순') posts.sort((a,b)=>b.want-a.want);
+  const entries=[];
+  for (const post of gems.cards||[]) {
+    const shop=shops.find(item=>item.id===post.shop_id);
+    if(!shop) continue;
+    if(normalizedQuery) {
+      const words=[shop.name, shop.district, shop.category, shop.description,
+        ...(shop.business?.menu||[]).map(item=>item.name),
+        ...gems.posts.filter(item=>item.shop_id===shop.id).flatMap(item=>[item.headline,item.reason])];
+      if(!words.some(word=>String(word||'').toLowerCase().includes(normalizedQuery))) continue;
+    }
+    entries.push({shop,post});
+  }
   return h('section',{className:'discovery neighborhood-gazette',ref:motionRoot},
-    h(DiscoveryCover,{gems,shops,selectShop,onBrowse:browseRecommendations,onMap:props.browseMap,active:props.active,paused:motionPaused,forceMotion,onToggleMotion:()=>setMotionPreference(motionPaused)}),
-    h('div',{className:'gazette-feed-heading directory-heading'},
-      h('div',null,h('h2',{ref:feedHeading,tabIndex:-1},'어디에 들를까요?')),
-      h('div',{className:'directory-actions'},props.browseShops&&h(Button,{variant:'text',onClick:props.browseShops},'가게 목록'),h(Button,{variant:'secondary',onClick:openRecommendation},'가게 추천하기'))),
+    h(DiscoveryCover,{searchText,onSearchTextChange:setSearchText,onSearch:showDirectory,onBrowse:()=>showDirectory(''),
+      onMap:props.browseMap,active:props.active,paused:motionPaused,forceMotion,onToggleMotion:()=>setMotionPreference(motionPaused)}),
+    h(ShopCollage,{entries,query,selectShop,clearSearch:()=>showDirectory(''),sectionRef:feedHeading}),
     form && h(RecommendationForm,{...props,close:()=>setForm(false)}),
-    h('div',{className:'feed-tools'},
-      h('label',{className:'directory-search'},h('span',null,'검색'),h('input',{type:'search',value:query,placeholder:'가게, 동네, 메뉴 검색',onChange:e=>setQuery(e.target.value)})),
-      h('div',{className:'directory-choices',role:'group','aria-label':'방문 목적별 가게'},[['','모든 업종'],['음식점','식사'],['카페','커피'],['옷수선','수선'],['책방','책']].map(([key,label])=>h('button',{key,type:'button','aria-pressed':category===key,onClick:()=>setCategory(key)},label))),
-      h('div',{className:'gem-actions filters-row'},['전체','관심순','저장한 곳'].map(v=>h('button',{className:'react-chip',key:v,'aria-pressed':v===filter,onClick:()=>setFilter(v)},v))),
-      h('details',{className:'filter-menu'},h('summary',null,district||category||condition||query?'필터 적용 중':'동네·업종·접근성'),
-        h('div',{className:'filter-fields'},
-          h(Field,{label:'동네'},h('select',{value:district,onChange:e=>setDistrict(e.target.value)},h('option',{value:''},'전체 동네'),options([...new Set(shops.map(s=>s.district))]))),
-          h(Field,{label:'업종'},h('select',{value:category,onChange:e=>setCategory(e.target.value)},h('option',{value:''},'전체 업종'),options([...new Set(shops.map(s=>s.category))]))),
-          h(Field,{label:'접근성 조건'},h('select',{value:condition,onChange:e=>setCondition(e.target.value)},h('option',{value:''},'모든 조건'),options([...new Set(accessFields.flatMap(f=>f[2]).filter(v=>v!=='모름'))])))))),
-    h('div',{className:'feed-selection-note'},
-      h('p',null,[district,category,condition,query.trim()&&'“'+query.trim()+'” 검색',filter!=='전체'&&filter].filter(Boolean).join(' · ') || '동네의 모든 발견',h('span',null,'가게 '+posts.length+'곳')),
-      (district||category||condition||query||filter!=='전체')&&h('button',{type:'button',onClick:resetFilters},'전체 추천으로 돌아가기')),
-    h('div',{className:'gem-grid gazette-grid journal-grid'},posts.map(p=>{const s=store(p.shop_id);return h('article',{className:'gem-card journal-card '+(s.theme||'general'),key:p.id},
-      h('button',{className:'story-link',onClick:()=>selectShop(s)},
-        p.photo&&h('div',{className:'story-photo'},h('img',{src:p.photo,alt:s.name+' 추천 사진',loading:'lazy'})),
-        h('div',{className:'story-content'},h('span',{className:'meta'},s.district+' · '+s.category),shopLocation(s).sample&&h('span',{className:'sample-badge'},'시연용'),h('h3',null,s.name),
-          s.visitGuide&&h('p',{className:'journal-highlight'},s.visitGuide.highlight),
-          !p.catalog_post&&h('p',{className:'story-quote'},'“'+p.headline+'”'),h('p',{className:'story-reason'},p.catalog_post?s.description||p.reason:p.reason),
-          s.visitGuide&&h('dl',{className:'journal-facts'},
-            h('div',null,h('dt',null,'찾아가기'),h('dd',null,s.business?.directions||s.address)),
-            h('div',null,h('dt',null,'방문 시간'),h('dd',null,s.business?.hours||'영업시간 공개 안내 없음'))),
-          h('small',null,p.catalog_post?'공개 가게 소개 · 네이버 지도':(p.owner_post?'점주 소개 · ':'추천 · ')+p.nickname),
-          h('small',{className:'story-recommendation-count'},'주민 추천 '+p.recommendation_count+'개 · 상세에서 모두 보기'),
-          notes.some(n=>n.shop_id===s.id)&&h('strong',{className:'gem-label'},'접근성 사진 제보'),
-          gems.demoCouponOffers?.some(offer=>offer.sourceId===s.id)&&h('strong',{className:'gem-label'},'시연용 순환 쿠폰'),
-          gems.partners.some(pair=>[pair.sender,pair.receiver].includes(s.id))&&h('strong',{className:'gem-label'},'이웃가게 제휴 중'))),
-      h(ReactionButton,{...props,p,kind:'want',className:'story-save',label:p.saved?'저장됨':'저장',pressed:p.saved,
-        accessibleLabel:s.name+(p.saved?' 추천 저장 취소':' 추천 저장')}),
-      h(ReactionButtons,{...props,p,hideSave:true}));})),
-    !posts.length&&h('p',{className:'empty'},filter==='저장한 곳'?'‘가보고 싶어요’를 누른 추천글이 여기에 모여요.':'이 조건에 맞는 추천글이 아직 없어요.'),
     h(Participation,{onRecommend:openRecommendation,onReport:()=>props.openAccessReport('')}),
     h(VisitGuide,{onBrowse:browseRecommendations,onMap:props.browseMap}));
 }
 function GemProfile(props){
   const {shop,gems,onBack,onWrite,refreshGems}=props;
   const [edit,setEdit]=useState(null);
-  const partnerCount=gems.partners.filter(pair=>pair.sender===shop.id || pair.receiver===shop.id).length+
-    (gems.demoCouponOffers?.filter(offer=>offer.sourceId===shop.id).length||0);
+  const shopCard=gems.cards?.find(card=>card.shop_id===shop.id);
+  const partnerCount=partnerOffers(gems,props.shops,shop).length;
   function showCoupons(){
     const panel=document.getElementById('neighbor-coupons');
     if(panel){
@@ -140,9 +163,11 @@ function GemProfile(props){
     h('div',{className:'shop-visit-links'},
       h('p',{className:'muted'},shop.address||shop.description),
       h('button',{type:'button',className:'coupon-shortcut','aria-controls':'shop-location',onClick:showLocation},'위치 보기'),
+      h('button',{type:'button',className:'coupon-shortcut',onClick:()=>props.openWallet(shop.id)},'이 가게 쿠폰 보기'),
       partnerCount>0 && h('button',{type:'button',className:'coupon-shortcut','aria-controls':'neighbor-coupons',onClick:showCoupons},
-        '옆가게 쿠폰 '+partnerCount+'곳',h('span',{'aria-hidden':true},'↓'))),
+        '옆가게 쿠폰 '+partnerCount+'곳')),
     h(ShopSummary,{shop,gems}),
+    shopCard && h(ReactionButtons,{...props,p:shopCard}),
     h(ShopBusinessInfo,{shop}),h(ShopMenu,{shop}),h(ShopInformationEditor,props),
     h(AccessReports,props),
     h(PartnerCoupons,props),

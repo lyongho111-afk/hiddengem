@@ -22,20 +22,6 @@
   pointer-events: auto;
 }
 /* The actual photo responds gently; forms, entrance evidence and maps do not. */
-@media (hover: hover) and (pointer: fine) {
-  [data-editorial-motion="on"] .gazette-grid .story-link > img {
-    transition: filter 450ms ease;
-  }
-  [data-editorial-motion="on"] .gazette-grid .story-link:hover > img {
-    filter: brightness(1.05) saturate(.9);
-  }
-  [data-editorial-motion="on"] .gazette-grid .story-link > .shop-art img {
-    transition: transform 650ms cubic-bezier(.2,.65,.25,1);
-  }
-  [data-editorial-motion="on"] .gazette-grid .story-link:hover > .shop-art img {
-    transform: scale(1.035);
-  }
-}
 @media (max-width: 720px) {
   [data-editorial-motion="on"] .editorial-reveal {
     transition-duration: 700ms, 780ms;
@@ -57,13 +43,78 @@
     transition: none !important;
     pointer-events: auto;
   }
-  [data-editorial-motion="on"]:not([data-editorial-force="true"]) .gazette-grid .story-link img {
-    transition: none !important;
-    transform: none !important;
-  }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
   [data-editorial-motion="on"][data-editorial-force="true"] .editorial-reveal:not([data-editorial-reveal="instant"]):not(:focus-within) {
     transition-duration: 700ms, 780ms !important;
+  }
+}
+
+/* Keep the photo links in place while the image and its caption enter. */
+[data-editorial-motion="on"] :is(.collage-picture, .journal-feature > img, .journal-contact-sheet > figure).editorial-reveal {
+  clip-path: inset(0);
+  transition-property: opacity, transform, clip-path;
+  transition-duration: .7s, .95s, 1s;
+}
+[data-editorial-motion="on"] :is(.collage-picture, .journal-feature > img, .journal-contact-sheet > figure)[data-editorial-reveal="pending"] {
+  clip-path: inset(8% 5% 11% 5%);
+  opacity: .46;
+  transform: translateY(18px);
+}
+/* Observe the heading's full box while the text inside it is masked. */
+[data-editorial-motion="on"] .journal-feature h2.editorial-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+}
+[data-editorial-motion="on"] .journal-feature h2.editorial-reveal > span {
+  clip-path: inset(-.12em -.08em -.16em -.08em);
+  transition: clip-path .9s cubic-bezier(.2,.65,.25,1);
+}
+[data-editorial-motion="on"] .journal-feature h2.editorial-reveal > span + span {
+  transition-delay: .185s;
+}
+[data-editorial-motion="on"] .journal-feature h2[data-editorial-reveal="pending"] > span {
+  clip-path: inset(-.12em 100% -.16em -.08em);
+}
+[data-editorial-motion="on"] .journal-feature h2[data-editorial-reveal="instant"] > span,
+[data-editorial-motion="on"] .journal-feature h2:focus-within > span {
+  clip-path: none;
+  transition: none;
+}
+
+/* Browsers without view timelines still get the observer-driven entrances. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+  [data-editorial-motion="on"] .field-cover { view-timeline: --alley-cover block; }
+  [data-editorial-motion="on"] .field-cover .gem-cover-art {
+    animation: editorial-cover-scroll 1ms linear both;
+    animation-timeline: --alley-cover;
+    animation-range: exit 0% exit 100%;
+  }
+  [data-editorial-motion="on"] .collage-stage .collage-photo,
+  [data-editorial-motion="on"] .journal-contact-sheet {
+    view-timeline: --editorial-photo block;
+  }
+  [data-editorial-motion="on"] .journal-contact-sheet > figure { overflow: hidden; }
+  [data-editorial-motion="on"] .collage-stage .collage-picture > img,
+  [data-editorial-motion="on"] .journal-contact-sheet img {
+    animation: editorial-photo-scroll 1ms linear both;
+    animation-timeline: --editorial-photo;
+    animation-range: entry 0% exit 100%;
+  }
+}
+@keyframes editorial-cover-scroll {
+  from { scale: 1; translate: 0 0; }
+  to { scale: 1.12; translate: 0 4%; }
+}
+@keyframes editorial-photo-scroll {
+  from { scale: 1.13; translate: 0 -4.5%; }
+  to { scale: 1.09; translate: 0 3.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-editorial-motion="on"]:not([data-editorial-force="true"]) .journal-feature h2.editorial-reveal > span {
+    clip-path: none;
+    transition: none;
   }
 }

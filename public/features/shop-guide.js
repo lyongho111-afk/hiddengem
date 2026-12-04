@@ -35,7 +35,7 @@ function RelatedShops({ shop, shops, gems, selectShop }) {
   if(!related.length)return null;
   return h('section', { className: 'related-shops', 'aria-labelledby': 'related-shops-heading' },
     h('h2', { id: 'related-shops-heading' }, nearby.length?'같은 동네, 다른 발견':'다른 동네의 가게'),
-    related.length ? h('div', { className: 'related-shops-grid' }, related.map(candidate => {
+    h('div', { className: 'related-shops-grid' }, related.map(candidate => {
       const posts = postsForShop(gems, candidate.id);
       const photo = posts.find(post => post.photo)?.photo;
       const headline = posts.find(post => !post.catalog_post&&String(post.headline || '').trim())?.headline;
@@ -51,7 +51,7 @@ function RelatedShops({ shop, shops, gems, selectShop }) {
         h('strong', { className: 'related-shop-name' }, candidate.name),
         description && h('span', { className: 'related-shop-description' }, description),
         sample && h('span', { className: 'related-shop-sample' }, '시연용 가게')));
-    })) : h('p', { className: 'related-shops-empty' }, '아직 같은 동네의 다른 가게가 등록되지 않았어요.'));
+    })));
 }
 
 export { ShopSummary, RelatedShops };

@@ -22,10 +22,24 @@ export function LoginPanel({ session, recovery, setRecovery, refresh, run, busy,
       await finish();
     });
   }
+  function rename(event) {
+    event.preventDefault();
+    const nickname = new FormData(event.currentTarget).get('nickname');
+    run(async () => {
+      await api('/session/nickname', { nickname });
+      await refresh();
+      close();
+    });
+  }
   return h('section', { className: 'account-panel' },
     h('div', { className: 'account-head' },
       h('h2', null, session.user?.name || '내 계정'),
       h(Button, { variant: 'text', onClick: close }, '닫기')),
+    session.user && h('form', { onSubmit: rename },
+      h(Field, { label: '내 닉네임' }, h('input', {
+        name: 'nickname', defaultValue: session.user.name, maxLength: 24, required: true, autoComplete: 'nickname'
+      })),
+      h(Button, { type: 'submit', disabled: busy }, '닉네임 저장')),
     recovery && h('details', null, h('summary', null, '내 로그인 키 보관하기'),
       h('p', null, '다른 기기에서 내 쿠폰을 열려면 지금 이 키를 보관하세요.'),
       h('input', { readOnly: true, value: recovery, 'aria-label': '내 로그인 키', onFocus: e => e.target.select() })),

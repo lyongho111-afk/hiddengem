@@ -1,555 +1,430 @@
-/* =========================================================
-   theme-night.css — 숨은 보석 '발견' 화면 아래쪽을
-   맨 위 배너(밤 골목)와 같은 세계로 이어 주는 테마
-   - 배너(.night-cover)는 건드리지 않음
-   - 기존 파일은 그대로 두고, index.html 맨 마지막에 이 파일만 추가
-   - 지우면 원래(라일락)로 돌아감
-   ========================================================= */
-
-/* ---------- 1. 색: 배너 사진에서 뽑은 밤 팔레트 ---------- */
+/* 저녁 골목 표지에서 종이빛 가게 도감으로 이어지는 공통 편집 스타일. */
 :root {
-  --t-bg: #161a2b;                         /* 밤하늘 남색 */
-  --t-head: #f6eff3;                       /* 따뜻한 흰색 (배너 제목색) */
-  --t-muted: #bab2c6;                      /* 보조 글자 */
-  --t-accent: #e9c27f;                     /* 가로등 금빛 */
-  --t-rule: rgba(255, 240, 246, .12);
-  --t-line: rgba(255, 240, 246, .30);
-  --t-card: rgba(255, 255, 255, .055);     /* 유리 카드 */
-  --t-photo: rgba(255, 255, 255, .04);
-  --t-border: rgba(255, 236, 246, .14);
-  --t-card-head: #f6eff3;
-  --t-card-muted: #c0b8ca;
-  --t-card-accent: #cbb6f3;                /* 보석 라일락 */
-  --t-radius: 16px;
-  --t-shadow: 0 24px 60px -34px rgba(0, 0, 0, .75);
-  --t-btn: #f8eef7;                        /* 배너 '가게 둘러보기' 버튼색 */
-  --t-btn-fg: #3a2635;
-  --t-btn-line: #f8eef7;
-  --t-btn-hover: #e9c27f;
-  --t-btn-hover-fg: #1d1a28;
-  --t-btn-radius: 999px;
-  --t-feature: transparent;
-  --t-feature-line: rgba(233, 194, 127, .45);
-  --t-feature-head: #fff8f5;
-  --t-feature-muted: #ddd1dc;
-  --t-feature-accent: #e9c27f;
-  --t-nav: rgba(21, 24, 40, .92);
-  --t-nav-fg: #bab2c6;
-  --t-nav-active: #e9c27f;
+  --paper: #f6f1e8;
+  --card: #fffaf3;
+  --ink: #29221c;
+  --muted: #61554a;
+  --border: #d5c8b6;
+  --green: #735430;
+  --sage: #e8decc;
+  --soft-green: #efe7d8;
+  --t-bg: var(--paper);
+  --t-head: #29221c;
+  --t-muted: #60554b;
+  --t-accent: #755330;
+  --t-rule: #cdbda6;
+  --t-line: #94816a;
+  --t-card: #fffaf3;
+  --t-photo: #e3d8c7;
+  --t-border: #d5c8b6;
+  --t-card-head: var(--t-head);
+  --t-card-muted: var(--t-muted);
+  --t-card-accent: var(--t-accent);
+  --t-radius: 3px;
+  --t-shadow: none;
+  --t-btn: #382a21;
+  --t-btn-fg: #fffdfa;
+  --t-btn-line: var(--t-btn);
+  --t-btn-hover: #634a32;
+  --t-btn-hover-fg: white;
+  --t-btn-radius: 4px;
+  --t-feature: #34291f;
+  --t-feature-line: #88704f;
+  --t-feature-head: #fffaf6;
+  --t-feature-muted: #eee4d5;
+  --t-feature-accent: #e6cba2;
+  --t-nav: #f6f1e8;
+  --t-nav-fg: #55483a;
+  --t-nav-active: #513a24;
+  --activity-soft: #efe8dc;
+  --bronze: #795833;
+  --edition-width: min(1330px, calc(100% - clamp(40px, 10vw, 160px)));
 }
-
-/* ---------- 2. 바탕: 밤하늘 + 가로등 불빛 + 별빛 ---------- */
-html:has(.immersive-discovery) {
-  background:
-    radial-gradient(900px 520px at 88% 4%, rgba(233, 178, 96, .16), transparent 70%),   /* 가로등 */
-    radial-gradient(800px 600px at 6% 30%, rgba(150, 110, 220, .16), transparent 70%),   /* 보석 보라 */
-    radial-gradient(700px 500px at 92% 62%, rgba(233, 178, 96, .10), transparent 70%),
-    radial-gradient(900px 700px at 15% 92%, rgba(150, 110, 220, .14), transparent 70%),
-    linear-gradient(180deg, #151c29 0%, #1a1a2f 35%, #21192e 70%, #151826 100%) !important;
+html, body { background: var(--paper); color: var(--ink); }
+.immersive-discovery {
+  --journal-paper: #faf8f2;
+  background-color: var(--journal-paper);
 }
-body:has(.immersive-discovery) { background: transparent !important; }
-/* 아주 옅은 별빛 (화면에 고정) */
-body:has(.immersive-discovery)::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 22%, rgba(255,255,255,.55), transparent 60%),
-    radial-gradient(1px 1px at 34% 68%, rgba(255,255,255,.45), transparent 60%),
-    radial-gradient(1.4px 1.4px at 58% 18%, rgba(255,240,210,.6), transparent 60%),
-    radial-gradient(1px 1px at 76% 44%, rgba(255,255,255,.4), transparent 60%),
-    radial-gradient(1.2px 1.2px at 88% 82%, rgba(255,240,210,.5), transparent 60%),
-    radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,.4), transparent 60%),
-    radial-gradient(1px 1px at 47% 40%, rgba(255,255,255,.35), transparent 60%),
-    radial-gradient(1.3px 1.3px at 67% 92%, rgba(255,255,255,.45), transparent 60%);
-  opacity: .8;
+.app-frame:not(.immersive-discovery) > .topbar { background: var(--paper); border-color: var(--border); }
+.app-frame :focus-visible { outline: 2px solid #8a5824; outline-offset: 3px; }
+.field-cover .gem-cover-art img[src*="coupon-alley-cover"] { object-position: 66% 22%; }
+.cover-motion-toggle {
+  display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px;
+  border: 1px solid #ffffff60; border-radius: 50%; color: #fffaf3; background: #17130e65;
 }
-
-/* ---------- 3. 제목: 배너처럼 흰 글자 + 금빛 반짝임 ---------- */
-.immersive-discovery .directory-heading h2,
-.immersive-discovery .visit-guide h2 { color: var(--t-head) !important; letter-spacing: -.01em; }
-.immersive-discovery .directory-heading h2 { position: relative; }
-.immersive-discovery .directory-heading h2::after {           /* 제목 옆 작은 별 */
-  content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .3em; vertical-align: .55em;
-  background: var(--t-accent);
-  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
-  filter: drop-shadow(0 0 6px rgba(233, 194, 127, .9));
-  animation: gem-twinkle 3.2s ease-in-out infinite;
+.cover-motion-toggle:hover { background: #17130ea6; }
+.cover-motion-toggle .pause-icon { width: 11px; height: 13px; border-inline: 3px solid currentColor; }
+.cover-motion-toggle .play-icon {
+  width: 0; height: 0; margin-left: 3px; border-block: 7px solid transparent; border-left: 11px solid currentColor;
 }
-@keyframes gem-twinkle { 0%, 100% { opacity: .35; transform: scale(.7) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(25deg); } }
-
-/* ---------- 4. 검색 · 업종 버튼: 배너 아래 가게 띠와 같은 유리 느낌 ---------- */
-.immersive-discovery .directory-search {
-  background: rgba(32, 29, 45, .72) !important;
-  border: 1px solid rgba(255, 245, 250, .28) !important;
-  backdrop-filter: blur(12px);
-}
-.immersive-discovery .directory-search input { background: transparent !important; border: 0 !important; color: var(--t-head) !important; }
-.immersive-discovery .directory-search input::placeholder { color: #9d95ab; }
-.immersive-discovery .directory-search span { color: var(--t-accent) !important; }
-.immersive-discovery .directory-choices button,
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip:not([aria-pressed="true"]) {
-  background: rgba(255, 255, 255, .04) !important;
-  color: var(--t-head) !important;
-  border: 1px solid var(--t-line) !important;
-}
-.immersive-discovery .directory-choices button[aria-pressed="true"] { background: var(--t-btn) !important; color: var(--t-btn-fg) !important; border-color: var(--t-btn) !important; }
-.immersive-discovery .directory-actions .button.text { color: var(--t-accent) !important; }
-
-/* ---------- 5. 가게 카드: 유리 카드 + 업종 색 불빛 ---------- */
-.immersive-discovery .journal-grid .journal-card {
-  background:
-    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--stripe, #93738c) 26%, transparent), transparent 65%),
-    var(--t-card) !important;
-  border: 1px solid var(--t-border) !important;
-  border-top: 2px solid var(--stripe, #93738c) !important;
-  backdrop-filter: blur(10px);
-  box-shadow: var(--t-shadow) !important;
-}
-/* 업종 색을 밤에 어울리게 조금 밝게 */
-.immersive-discovery .journal-card.food    { --stripe: #e08a63; }
-.immersive-discovery .journal-card.coffee  { --stripe: #d49ac0; }
-.immersive-discovery .journal-card.reading { --stripe: #7fc0ad; }
-.immersive-discovery .journal-card.sewing  { --stripe: #8f9ee0; }
-.immersive-discovery .journal-card:hover {
-  border-color: rgba(233, 194, 127, .55) !important;
-  box-shadow: 0 0 0 1px rgba(233, 194, 127, .25), 0 30px 60px -30px rgba(0, 0, 0, .8), 0 0 40px -10px color-mix(in srgb, var(--stripe) 45%, transparent) !important;
-}
-.immersive-discovery .journal-card h3 { color: var(--t-card-head) !important; }
-.immersive-discovery .journal-card .journal-highlight { color: var(--t-accent) !important; }
-.immersive-discovery .journal-card .meta { color: color-mix(in srgb, var(--stripe) 70%, white) !important; letter-spacing: .04em; }
-.immersive-discovery .journal-facts { color: var(--t-card-muted) !important; }
-.immersive-discovery .journal-facts dt { color: var(--t-card-head) !important; }
-.immersive-discovery .journal-card .story-save {
-  background: rgba(32, 29, 45, .75) !important; color: var(--t-head) !important;
-  border: 1px solid rgba(255, 245, 250, .35) !important; backdrop-filter: blur(8px);
-}
-.immersive-discovery .journal-card .story-save[aria-pressed="true"] {
-  background: var(--t-accent) !important; color: #1d1a28 !important; border-color: var(--t-accent) !important;
-  box-shadow: 0 0 18px rgba(233, 194, 127, .55);
-}
-.immersive-discovery .journal-card .gem-actions { border-color: var(--t-rule) !important; }
-.immersive-discovery .journal-card .gem-label { color: var(--t-card-accent) !important; border-color: rgba(203, 182, 243, .4) !important; }
-.immersive-discovery :is(.story-photo, .shop-art) {
-  background: radial-gradient(circle at 50% 45%, rgba(233, 194, 127, .14), transparent 60%), var(--t-photo) !important;
-}
-
-/* ---------- 6. '당신만 알고 있던' 블록: 배너처럼 골목 사진 위에 ---------- */
-.immersive-discovery section.participation {
-  position: relative; isolation: isolate; overflow: visible;
-  background: transparent !important;
-  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-  padding-block: clamp(64px, 9vw, 120px) !important;
-}
-.immersive-discovery section.participation::before {   /* 화면 양 끝까지 사진 */
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(21, 24, 40, .94) 0%, rgba(21, 24, 40, .78) 45%, rgba(21, 24, 40, .35) 100%),
-    linear-gradient(180deg, rgba(22, 26, 43, .9) 0%, transparent 22%, transparent 78%, rgba(22, 26, 43, .95) 100%),
-    url("/images/alley-cover.jpg") center 60% / cover no-repeat;
-}
-.immersive-discovery section.participation h2 { color: #fff8f5 !important; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
-.immersive-discovery section.participation .participation-evidence {
-  background: rgba(32, 29, 45, .62); border: 1px solid rgba(255, 245, 250, .22) !important;
-  border-radius: 16px; padding: 24px 26px !important; backdrop-filter: blur(12px);
-}
-.immersive-discovery section.participation .participation-gem { filter: drop-shadow(0 0 10px rgba(233, 194, 127, .8)); }
-
-/* ---------- 7. 자주 묻는 질문: 안개 낀 골목 사진을 아주 옅게 ---------- */
-.immersive-discovery .visit-guide { position: relative; isolation: isolate; }
-.immersive-discovery .visit-guide::before {
-  content: ""; position: absolute; top: 0; bottom: -60px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(22, 24, 38, 1) 0%, rgba(22, 24, 38, .86) 40%, rgba(22, 24, 38, .96) 100%),
-    url("/images/neighborhood-mist.jpg") center / cover no-repeat;
-  opacity: .9;
-}
-.immersive-discovery .visit-questions details {
-  border-color: var(--t-rule) !important;
-}
-.immersive-discovery .visit-questions summary { color: var(--t-head) !important; }
-.immersive-discovery .visit-questions summary::after { color: var(--t-accent) !important; }
-.immersive-discovery .visit-questions details[open] {
-  background: rgba(255, 255, 255, .04); border-radius: 12px; padding-inline: 14px;
-}
-
-/* ---------- 8. 위쪽 따라오는 바: 라일락 대신 밤 유리 ---------- */
 @keyframes gem-topbar {
-  from { background: transparent; color: #f3f3e9; border-bottom: 1px solid transparent; backdrop-filter: none; }
-  to   { background: rgba(21, 24, 40, .82); color: #f6eff3; border-bottom: 1px solid rgba(255, 245, 250, .12); backdrop-filter: blur(14px); }
+  from { background: transparent; color: #f3f3e9; border-bottom: 1px solid transparent; }
+  to { background: rgba(38,29,22,.94); color: #fffaf6; border-bottom: 1px solid #ffffff32; }
 }
 
-/* ---------- 9. 휴대폰 ---------- */
+.neighborhood-gazette > :is(.visit-guide) {
+  width: var(--edition-width); max-width: none; margin-inline: auto;
+}
+.field-cover .cover-search {
+  display: flex; width: min(100%, 32rem); margin: 20px 0 0;
+  background: var(--card); border: 1px solid #e4d6c2; border-radius: 4px;
+}
+.field-cover .cover-search:focus-within { outline: 2px solid #f6dbb2; outline-offset: 3px; }
+.field-cover .cover-search input {
+  flex: 1; min-width: 0; height: 52px; padding: 0 16px; font-size: 1rem;
+  color: var(--ink); background: transparent !important; border: 0 !important; outline: none;
+}
+.field-cover .cover-search input::placeholder { color: var(--muted); opacity: 1; }
+.field-cover .cover-search button {
+  display: grid; place-items: center; flex: 0 0 54px; border: 0; border-radius: 0 3px 3px 0;
+  background: var(--t-btn); color: var(--t-btn-fg);
+}
+.field-cover .cover-search button:hover { background: var(--t-btn-hover); }
+.cover-search-icon { position: relative; width: 18px; height: 18px; margin: -4px 4px 0 0; border: 2px solid currentColor; border-radius: 50%; }
+.cover-search-icon::after { content: ''; position: absolute; width: 9px; height: 2px; bottom: -2px; right: -7px; background: currentColor; transform: rotate(45deg); }
+.field-cover .cover-search-links { gap: 0 22px; margin-top: 4px; }
+.field-cover .cover-search-links .night-map-link { min-height: 44px; color: #fff8ed; text-decoration-color: #d8c4a5; }
+.shop-open { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; border-bottom: 1px solid #a38b6f; font-size: .9rem; line-height: 1.8; color: var(--bronze); }
+.shop-open > span { font-size: 1rem; }
+.app-frame .feature-badge { background: var(--activity-soft); }
+.app-frame .place-evidence { color: var(--ink); border-color: var(--border); }
+.app-frame .place-evidence :is(.evidence-limit,.evidence-heading span) { color: var(--muted); }
+.app-frame .evidence-question { border-color: #ac8b62; }
+.app-frame .evidence-links a { color: var(--bronze); }
+.app-frame .barrier-detail .access-record>img { background: var(--activity-soft); }
+.app-frame:has(.activity-page) { --sage: #e8decc; --soft-green: #efe7d8; }
+.app-frame .footer.room-invite { background: #e6ddce; width: 100%; max-width: none; margin-bottom: 0; padding-inline: max(calc((100% - 1330px) / 2),5%); }
+.visit-guide { margin-top: 0; }
+.footer.room-invite { align-items: center; width: var(--edition-width); padding-block: 34px; border-color: var(--border); }
+.footer-imprint { display: flex; align-items: baseline; gap: 16px; }
+.footer-imprint strong { font: 400 1.65rem var(--serif); color: var(--ink); }
+.footer-imprint span { color: var(--muted); font-size: .875rem; }
+
+/* 지도, 방문 안내, 쿠폰, 내 기록은 같은 제목 체계와 구분선을 쓴다. */
+.app-frame:has(.activity-page) { --activity-soft: #efe8dc; --activity-selected: #e5d7c1; }
+.app-frame .feature-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,.7fr); gap: 10px 36px; align-items: end; border-bottom: 1px solid var(--ink); padding-bottom: 28px; }
+.feature-intro .feature-kicker { grid-column: 1/-1; margin: 0; }
+.app-frame .feature-intro h1,.app-frame .activity-page > h1 { font: 400 clamp(2.7rem,5.6vw,5rem)/1.2 var(--serif); letter-spacing: -.065em; margin: 0; }
+.app-frame .feature-intro > p:last-child { margin: 0; font-size: 1rem; }
+.feature-stat-row,.activity-dashboard .activity-metrics { gap: 0; border-block: 1px solid var(--t-rule); }
+.feature-stat-row p,.activity-page .activity-metrics button { border: 0; border-right: 1px solid var(--t-rule); background: transparent; border-radius: 0; }
+.feature-stat-row p:last-child,.activity-page .activity-metrics button:last-child { border-right: 0; }
+.activity-page .activity-metrics button[aria-pressed=true] { background: var(--activity-selected); box-shadow: inset 0 -2px var(--t-accent); }
+.activity-page .activity-empty,.place-evidence { border-radius: 3px; background: var(--activity-soft); }
+.activity-page .activity-profile { border: 0; border-left: 3px solid var(--t-accent); background: #ebe1d0; border-radius: 0; }
+.activity-page > h1 + .activity-dashboard { margin-top: 24px; }
+.app-frame :is(.activity-content,.barrier-shop-card,.barrier-detail,.activity-shop-card) { box-shadow: none; border-radius: 3px; }
+.barrier-shop-grid { gap: 16px 28px; }
+.barrier-shop-card { border-width: 1px 0 0; padding-inline: 6px; background: transparent; }
+.map-layout :is(.map-sidebar,.map-shop-panel,.place-tabs) { background: var(--card); color: var(--ink); }
+.map-layout .map-search-panel { padding-block: 22px; border-color: var(--border); }
+.map-layout .map-search-form { border: 1px solid var(--t-line); border-radius: 2px; }
+.map-layout .map-search-form button { background: var(--t-btn); color: white; }
+.map-layout .map-result.is-selected { border-left-color: var(--t-accent); background: #eee4d4; }
+.map-layout .place-tabs > button[aria-pressed=true]::after { background: var(--t-accent); }
 @media (max-width: 720px) {
-  .immersive-discovery section.participation::before {
-    background:
-      linear-gradient(180deg, rgba(21, 24, 40, .92) 0%, rgba(21, 24, 40, .75) 50%, rgba(21, 24, 40, .95) 100%),
-      url("/images/alley-cover.jpg") center / cover no-repeat;
-  }
-  .immersive-discovery section.participation .participation-evidence { padding: 18px !important; }
+  .field-cover .gem-cover-art img[src*="coupon-alley-cover"] { object-position: 84% 30%; }
+  .app-frame .feature-intro { grid-template-columns: 1fr; gap: 12px; }
+  .footer-imprint { flex-direction: column; gap: 3px; }
 }
 
-/* 움직임 줄이기 설정 */
-@media (prefers-reduced-motion: reduce) {
-  .immersive-discovery .directory-heading h2::after { animation: none; opacity: .9; }
+.neighborhood-gazette > .shop-collection {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: var(--journal-paper);
+  scroll-margin-top: 0;
 }
-
-/* ---------- 10. 마무리: 다른 규칙에 밀리던 부분 ---------- */
-/* 가게 이름 아래 한 줄 소개 = 금빛, 동네·업종 = 업종 색 */
-.immersive-discovery .journal-grid .journal-card .story-content .journal-highlight { color: var(--t-accent) !important; }
-.immersive-discovery .journal-grid .journal-card .story-content .meta { color: color-mix(in srgb, var(--stripe, #93738c) 70%, white) !important; }
-/* 맨 아래 푸터: 남아 있던 초록 선·버튼 */
-.immersive-discovery .footer { border-color: var(--t-rule) !important; }
-.immersive-discovery .footer .button.secondary {
-  color: var(--t-head) !important; border: 1px solid var(--t-line) !important;
-  background: transparent !important; border-radius: var(--t-btn-radius) !important;
+.collage-stage {
+  display: grid;
+  grid-template-columns: repeat(48, minmax(0, 1fr));
+  grid-template-rows: repeat(32, minmax(0, 1fr));
+  width: min(100%, 1540px);
+  height: clamp(585px, 57vw, 850px);
+  margin-inline: auto;
+  isolation: isolate;
 }
-.immersive-discovery .footer .button.secondary:hover { background: var(--t-btn-hover) !important; color: var(--t-btn-hover-fg) !important; border-color: var(--t-btn-hover) !important; }
-
-/* =========================================================
-   11. 검색 영역 다시 정리 (흩어진 버튼 10개 → 유리 검색 바 하나)
-   ========================================================= */
-/* 제목 위 작은 라벨 + 별 장식 제거 */
-.immersive-discovery .directory-heading h2::after { display: none !important; }
-.immersive-discovery .directory-heading > div:first-child::before {
-  content: "SELECTED PLACES · 이웃이 고른 가게";
-  display: block; margin-bottom: 10px;
-  font-size: 12px; letter-spacing: .18em; color: var(--t-accent);
+.collage-photo {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  align-self: stretch;
 }
-.immersive-discovery .directory-heading { padding-top: 56px !important; }
-.immersive-discovery .directory-heading h2 { font-family: var(--serif, 'Noto Serif KR', serif); font-weight: 400; }
-
-/* 검색 바: 하나의 유리 상자 */
-.immersive-discovery .neighborhood-gazette .feed-tools {
-  display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px !important;
-  margin-top: 22px !important; padding: 8px !important;
-  background: rgba(32, 29, 45, .66);
-  border: 1px solid rgba(255, 245, 250, .16) !important;
-  border-radius: 18px;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, .8);
+.collage-picture {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #e7ded1;
 }
-/* 검색칸: '검색' 글자 대신 돋보기 (글자는 화면 읽기용으로 남김) */
-.immersive-discovery .directory-search {
-  flex: 1 1 240px; min-width: 0;
-  background: rgba(255, 255, 255, .05) !important; border: 0 !important; border-radius: 12px !important;
-  padding: 0 14px !important; gap: 10px !important; backdrop-filter: none;
+.collage-picture > img, .collage-detail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.immersive-discovery .directory-search span {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+.collage-caption {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  padding: 9px 0 0;
 }
-.immersive-discovery .directory-search::before {
-  content: ""; flex: none; width: 17px; height: 17px;
-  background: var(--t-accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+.collage-caption strong {
+  font: 500 clamp(16px, 1.25vw, 21px)/1.35 var(--serif);
+  letter-spacing: -.045em;
 }
-.immersive-discovery .directory-search input { width: 100% !important; height: 42px !important; }
-
-/* 업종 탭 · 정렬 탭: 테두리 없는 탭, 고른 것만 밝게 */
-.immersive-discovery .directory-choices,
-.immersive-discovery .filters-row {
-  display: flex; gap: 2px !important; padding: 3px; border-radius: 12px;
-  background: rgba(255, 255, 255, .04);
+.collage-caption strong::after {
+  content: "↗";
+  display: inline-block;
+  margin-inline-start: .32em;
+  font: 400 .72em/1 system-ui, sans-serif;
+  color: #65594a;
 }
-.immersive-discovery .directory-choices button,
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip {
-  border: 0 !important; background: transparent !important;
-  color: var(--t-muted) !important; border-radius: 9px !important;
-  min-height: 36px !important; padding: 6px 13px !important; font-size: 14px !important;
+.collage-caption small {
+  order: 1;
+  font-size: .75rem;
+  line-height: 1.45;
+  word-break: keep-all;
 }
-.immersive-discovery .directory-choices button:hover,
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip:hover { color: var(--t-head) !important; background: rgba(255, 255, 255, .06) !important; transform: none; }
-.immersive-discovery .directory-choices button[aria-pressed="true"],
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip[aria-pressed="true"] {
-  background: rgba(248, 238, 247, .14) !important; color: var(--t-head) !important;
-  box-shadow: inset 0 0 0 1px rgba(233, 194, 127, .45);
+.collage-stage > .collage-photo { z-index: 1; }
+.collage-stage .collage-center { grid-area: 12 / 17 / 25 / 33; }
+.collage-stage .collage-sewing { grid-area: 6 / 5 / 16 / 13; }
+.collage-stage .collage-books { grid-area: 8 / 38 / 19 / 45; }
+.collage-stage .collage-coffee { grid-area: 22 / 34 / 31 / 41; }
+.collage-stage .collage-center .collage-caption {
+  display: grid;
+  justify-items: center;
+  justify-content: stretch;
+  text-align: center;
+  gap: 2px;
+  padding-top: 13px;
 }
-/* 필터 버튼 */
-.immersive-discovery .feed-tools .filter-menu { margin-left: auto; }
-.immersive-discovery .feed-tools .filter-menu summary {
-  color: var(--t-head) !important; font-size: 14px; padding: 9px 14px; border-radius: 10px;
-  border: 1px solid rgba(255, 245, 250, .18);
+.collage-stage .collage-center strong {
+  font-size: clamp(22px, 2.1vw, 32px);
 }
-.immersive-discovery .feed-tools .filter-menu[open] summary { border-color: rgba(233, 194, 127, .5); }
-.immersive-discovery .feed-tools .filter-fields {
-  background: rgba(32, 29, 45, .96) !important; border: 1px solid rgba(255, 245, 250, .16) !important;
-  backdrop-filter: blur(14px);
+.collage-stage .collage-coffee img { object-position: center 48%; }
+.collage-detail {
+  pointer-events: none;
+  user-select: none;
 }
-.immersive-discovery .feed-tools .filter-fields select { background: rgba(255, 255, 255, .06) !important; color: var(--t-head) !important; }
-.immersive-discovery .feed-tools .filter-fields option { color: #1d1a28; }
-/* 검색 바 아래 흰 줄 없애고, '가게 4곳'은 작게 */
-.immersive-discovery .feed-selection-note { border: 0 !important; margin-top: 12px !important; }
-.immersive-discovery .feed-selection-note p { font-size: 13px; }
-
-@media (max-width: 720px) {
-  .immersive-discovery .directory-heading { padding-top: 36px !important; }
-  .immersive-discovery .directory-search { flex-basis: 100%; }
-  /* 탭은 옆으로 밀어서 보기 */
-  .immersive-discovery .directory-choices,
-  .immersive-discovery .filters-row { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
-  .immersive-discovery .directory-choices button,
-  .immersive-discovery .filters-row .react-chip { flex: none; }
-  .immersive-discovery .feed-tools .filter-menu { margin-left: 0; }
+.collage-stage .detail-one { grid-area: 3 / 12 / 8 / 16; }
+.collage-stage .detail-two { grid-area: 22 / 8 / 28 / 13; }
+.collage-stage .detail-three { grid-area: 26 / 40 / 30 / 43; }
+.collage-photo:hover strong, .collage-photo:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1px;
 }
-
-/* =========================================================
-   12. 가게 카드: 업종 그림 + 짧은 내용
-   ========================================================= */
-/* 카드 높이를 맞추고 엇갈림 없애기 */
-.immersive-discovery .journal-grid .journal-card { margin-top: 0 !important; display: flex; flex-direction: column; overflow: hidden; }
-.immersive-discovery .journal-grid .journal-card .story-link { flex: 1; display: block; }
-/* 위쪽 그림: 업종 색 불빛 + 선 그림 */
-.immersive-discovery .journal-grid .journal-card .story-link::before {
-  content: ""; display: block;
-  aspect-ratio: 12 / 5; max-height: 190px; width: 100%;
-  background:
-    var(--art) center / auto 82% no-repeat,
-    radial-gradient(closest-side at 50% 55%, color-mix(in srgb, var(--stripe) 34%, transparent), transparent),
-    linear-gradient(180deg, rgba(21, 24, 40, .2), rgba(21, 24, 40, .55));
-  border-bottom: 1px solid var(--t-rule);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-editorial-motion=on] .collage-picture > img { transition: transform .5s ease; }
+  [data-editorial-motion=on] .collage-photo:hover .collage-picture > img { transform: scale(1.035); }
 }
-.immersive-discovery .journal-grid .journal-card .story-content { padding: 20px 24px 0 !important; }
-/* 내용 줄이기: 설명은 2줄까지, 출처 줄 숨김, 찾아가기·방문 시간은 1줄씩 */
-.immersive-discovery .journal-grid .journal-card .story-reason {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  margin: 6px 0 12px !important; font-size: 14.5px; line-height: 1.6;
+.collage-results, .collage-extras, .collage-query, .collage-empty {
+  width: var(--edition-width);
+  margin-inline: auto;
 }
-.immersive-discovery .journal-grid .journal-card .story-content > small:not(.story-recommendation-count) { display: none; }
-.immersive-discovery .journal-grid .journal-facts { margin: 4px 0 12px !important; gap: 6px !important; font-size: 14px !important; }
-.immersive-discovery .journal-grid .journal-facts dd {
-  white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis;
+.collage-results, .collage-extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+  gap: 36px clamp(18px, 3vw, 46px);
+  padding-block: 18px clamp(45px, 7vw, 96px);
 }
-.immersive-discovery .journal-grid .journal-card h3 { margin: 4px 0 2px !important; font-size: clamp(30px, 2.6vw, 40px) !important; }
-/* '상세에서 모두 보기'를 링크처럼 */
-.immersive-discovery .journal-grid .journal-card .story-recommendation-count {
-  display: inline-block; color: var(--t-accent) !important; font-size: 13px;
+.collage-results .collage-picture, .collage-extras .collage-picture { aspect-ratio: 4 / 3; }
+.collage-query {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-block: clamp(22px, 4vw, 56px) 8px;
 }
-.immersive-discovery .journal-grid .journal-card .story-recommendation-count::after { content: " →"; }
-.immersive-discovery .journal-grid .journal-card .gem-label { margin-left: 8px; }
-.immersive-discovery .journal-grid .journal-card .gem-actions { margin-top: auto !important; }
-/* 저장 버튼은 그림 위 오른쪽 */
-.immersive-discovery .journal-grid .journal-card .story-save { top: 14px !important; right: 14px !important; }
-
-@media (max-width: 720px) {
-  .immersive-discovery .journal-grid .journal-card .story-link::before { aspect-ratio: 2 / 1; }
-  .immersive-discovery .journal-grid .journal-card .story-content { padding: 16px 18px 0 !important; }
-}
-.immersive-discovery .journal-card.food { --art: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20100'%20fill='none'%20stroke='%23f0a27c'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M88%2052h64a32%2024%200%200%201-64%200z'/%3E%3Cpath%20d='M104%2079h32'/%3E%3Cpath%20d='M106%2044c-4-6%204-9%200-15M120%2044c-4-6%204-9%200-15M134%2044c-4-6%204-9%200-15'/%3E%3Cpath%20d='M150%2030l22-14M156%2034l22-14'/%3E%3Cg%20fill='%23e9c27f'%20stroke='none'%3E%3Ccircle%20cx='38'%20cy='24'%20r='1.6'/%3E%3Ccircle%20cx='204'%20cy='30'%20r='1.3'/%3E%3Ccircle%20cx='186'%20cy='74'%20r='1.1'/%3E%3Ccircle%20cx='56'%20cy='78'%20r='1.2'/%3E%3Cpath%20d='M200%2014l1.6%204.4%204.4%201.6-4.4%201.6-1.6%204.4-1.6-4.4-4.4-1.6%204.4-1.6z'/%3E%3C/g%3E%3C/svg%3E"); }
-.immersive-discovery .journal-card.sewing { --art: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20100'%20fill='none'%20stroke='%23a9b6f2'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='92'%20cy='66'%20r='9'/%3E%3Ccircle%20cx='92'%20cy='38'%20r='9'/%3E%3Cpath%20d='M100%2061l38-22M100%2043l38%2022'/%3E%3Crect%20x='150'%20y='34'%20width='26'%20height='36'%20rx='3'/%3E%3Cpath%20d='M150%2044h26M150%2052h26M150%2060h26'/%3E%3Cpath%20d='M176%2040c14%204%2018%2018%208%2028'/%3E%3Cg%20fill='%23e9c27f'%20stroke='none'%3E%3Ccircle%20cx='38'%20cy='24'%20r='1.6'/%3E%3Ccircle%20cx='204'%20cy='30'%20r='1.3'/%3E%3Ccircle%20cx='186'%20cy='74'%20r='1.1'/%3E%3Ccircle%20cx='56'%20cy='78'%20r='1.2'/%3E%3Cpath%20d='M200%2014l1.6%204.4%204.4%201.6-4.4%201.6-1.6%204.4-1.6-4.4-4.4-1.6%204.4-1.6z'/%3E%3C/g%3E%3C/svg%3E"); }
-.immersive-discovery .journal-card.reading { --art: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20100'%20fill='none'%20stroke='%2393d1bf'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M120%2036c-12-8-30-9-42-4v40c12-5%2030-4%2042%204%2012-8%2030-9%2042-4V32c-12-5-30-4-42%204z'/%3E%3Cpath%20d='M120%2036v40'/%3E%3Cpath%20d='M88%2044h20M88%2052h20M132%2044h20M132%2052h20'/%3E%3Cg%20fill='%23e9c27f'%20stroke='none'%3E%3Ccircle%20cx='38'%20cy='24'%20r='1.6'/%3E%3Ccircle%20cx='204'%20cy='30'%20r='1.3'/%3E%3Ccircle%20cx='186'%20cy='74'%20r='1.1'/%3E%3Ccircle%20cx='56'%20cy='78'%20r='1.2'/%3E%3Cpath%20d='M200%2014l1.6%204.4%204.4%201.6-4.4%201.6-1.6%204.4-1.6-4.4-4.4-1.6%204.4-1.6z'/%3E%3C/g%3E%3C/svg%3E"); }
-.immersive-discovery .journal-card.coffee { --art: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20100'%20fill='none'%20stroke='%23e3a9cf'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M94%2046h44v16a22%2022%200%200%201-44%200z'/%3E%3Cpath%20d='M138%2050h6a8%208%200%200%201%200%2016h-6'/%3E%3Cpath%20d='M86%2084h68'/%3E%3Cpath%20d='M108%2038c-4-6%204-9%200-15M122%2038c-4-6%204-9%200-15'/%3E%3Cg%20fill='%23e9c27f'%20stroke='none'%3E%3Ccircle%20cx='38'%20cy='24'%20r='1.6'/%3E%3Ccircle%20cx='204'%20cy='30'%20r='1.3'/%3E%3Ccircle%20cx='186'%20cy='74'%20r='1.1'/%3E%3Ccircle%20cx='56'%20cy='78'%20r='1.2'/%3E%3Cpath%20d='M200%2014l1.6%204.4%204.4%201.6-4.4%201.6-1.6%204.4-1.6-4.4-4.4-1.6%204.4-1.6z'/%3E%3C/g%3E%3C/svg%3E"); }
-
-/* 정렬 탭(전체·관심순·저장한 곳)도 업종 탭과 같은 모양으로 (앞 규칙보다 뒤에 둬서 덮어씀) */
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip:not([aria-pressed="true"]) {
-  border: 0 !important; background: transparent !important; color: var(--t-muted) !important;
-}
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip:not([aria-pressed="true"]):hover {
-  background: rgba(255, 255, 255, .06) !important; color: var(--t-head) !important;
-}
-.immersive-discovery .neighborhood-gazette .feed-tools .filters-row .react-chip[aria-pressed="true"] {
-  border: 0 !important; background: rgba(248, 238, 247, .14) !important; color: var(--t-head) !important;
-  box-shadow: inset 0 0 0 1px rgba(233, 194, 127, .45) !important;
-}
-
-/* =========================================================
-   13) 맨 위 배너 사진 교체: 보석 사진 → 쿠폰 나눔 골목 사진
-   - 사진 파일: /images/coupon-alley-cover.jpg (새로 추가한 파일)
-   - 아래 규칙은 discovery-cover.js 의 img src 를 새 사진으로 바꿨을 때만 적용됨
-     (src 에 'coupon-alley-cover' 가 들어 있는지로 구분 → 바꾸기 전에는 아무 변화 없음)
-   ========================================================= */
-
-/* 사진을 보여 줄 위치: 위쪽에 걸린 쿠폰 태그가 잘리지 않도록 위로 올림
-   (journal.css 의 기본값 62% 57% 를 덮어씀) */
-.field-cover .gem-cover-art img[src*="coupon-alley-cover"] {
-  object-position: 66% 22%;
-}
-@media (max-width: 720px) {
-  /* 휴대폰: 가게 불빛과 손님이 보이도록 오른쪽으로 */
-  .field-cover .gem-cover-art img[src*="coupon-alley-cover"] {
-    object-position: 84% 30%;
-  }
-}
-
-/* 예전 보석 사진용 반짝이 · 빛줄기 효과 숨김 (새 사진에는 보석이 없음) */
-.field-cover .gem-cover-art:has(img[src*="coupon-alley-cover"]) :is(.gem-sparkle, .gem-cover-glint) {
-  display: none;
-}
-
-/* =========================================================
-   14) 지도 화면을 밤 테마로
-   원인: map-explorer.css 에 초록·흰색이 색 이름(#315b46, #fff 등)으로
-         직접 적혀 있어서, :root 변수만 바꾼 밤 테마가 닿지 않았음
-   방법: 같은 요소를 .map-layout(지도 화면일 때만 붙는 클래스) 안에서 다시 지정
-   ========================================================= */
-.map-layout {
-  /* 지도 쪽 파일들이 쓰는 기본 색 이름도 밤 색으로 바꿔 줌 (상세 칸 · 입력칸 등에 한 번에 적용) */
-  --paper: var(--t-bg);
-  --card: #1d2134;
-  --ink: var(--t-head);
-  --muted: var(--t-muted);
-  --border: var(--t-border);
-  --sage: rgba(255, 255, 255, .05);
-  --green: var(--t-accent);
-}
-.map-layout > .topbar { background: var(--t-nav); }
-.map-layout .map-explorer,
-.map-layout .map-sidebar,
-.map-layout .map-search-panel,
-.map-layout .map-results-heading,
-.map-layout .map-results-list { background: var(--t-bg); }
-.map-layout .map-explorer { border-top-color: var(--t-rule); }
-.map-layout .map-sidebar { border-right-color: var(--t-rule); }
-.map-layout :is(.map-search-panel, .map-results-heading) { border-bottom-color: var(--t-rule); }
-.map-layout .map-search-panel h1 { color: var(--t-head); }
-.map-layout :is(.map-search-panel > p, .map-district-field, .map-results-heading, .map-results-heading button) { color: var(--t-muted); }
-.map-layout .map-results-heading strong { color: var(--t-accent); }
-
-/* 검색칸: 흰 칸 + 초록 테두리 → 유리 칸 + 금빛 테두리 */
-.map-layout .map-search-form { background: var(--t-card); border-color: rgba(233, 194, 127, .55); }
-.map-layout .map-search-form input { color: var(--t-head); }
-.map-layout .map-search-form input::placeholder { color: var(--t-muted); }
-.map-layout .map-search-form button { background: var(--t-accent); color: var(--t-btn-hover-fg); }
-.map-layout .map-district-field select { background: var(--t-card); border-color: var(--t-border); color: var(--t-head); }
-.map-layout .map-district-field select option { background: var(--t-bg); }   /* 펼친 목록도 어둡게 */
-
-/* 업종 버튼 */
-.map-layout .map-category-chips button { background: transparent; border-color: var(--t-border); color: var(--t-muted); }
-.map-layout .map-category-chips button[aria-pressed="true"] { background: var(--t-btn); border-color: var(--t-btn); color: var(--t-btn-fg); }
-
-/* 가게 목록 */
-.map-layout .map-result { color: var(--t-head); border-bottom-color: var(--t-rule); }
-.map-layout .map-result:hover { background: rgba(255, 255, 255, .04); }
-.map-layout .map-result.is-selected { background: rgba(233, 194, 127, .08); border-left-color: var(--t-accent); }
-.map-layout .map-result-image,
-.map-layout .map-result-image > .shop-art { background: var(--t-card); }
-.map-layout .map-result-copy > strong { color: var(--t-head); }
-.map-layout :is(.map-result-meta, .map-result-reason) { color: var(--t-muted); }
-.map-layout .map-result-status { color: var(--t-accent); }
-
-/* 지도 쪽: 바탕 · 주소 안내 · 선택한 가게 카드 · 외부 지도 링크 */
-.map-layout :is(.map-canvas, .map-frame, .map-frame iframe) { background: var(--t-bg); }
-.map-layout .map-location-toolbar {
-  background: rgba(22, 26, 43, .9); border-color: var(--t-border);
-  box-shadow: var(--t-shadow); backdrop-filter: blur(8px);
-}
-.map-layout .map-location-toolbar span { color: var(--t-muted); }
-.map-layout .map-location-toolbar strong { color: var(--t-head); }
-.map-layout .map-selected-card {
-  background: rgba(22, 26, 43, .94); border-color: var(--t-border);
-  box-shadow: var(--t-shadow); backdrop-filter: blur(10px); color: var(--t-head);
-}
-.map-layout .map-selected-card .meta { color: var(--t-accent); }
-.map-layout .map-selected-card > p { color: var(--t-muted); }
-.map-layout .map-selected-actions button { background: var(--t-btn); border-color: var(--t-btn); color: var(--t-btn-fg); }
-.map-layout .map-selected-actions a { border-color: var(--t-line); color: var(--t-head); }
-.map-layout .map-external-link { background: rgba(22, 26, 43, .9); color: var(--t-head); border-color: var(--t-border); }
-.map-layout :is(.map-empty, .map-canvas > .empty, .map-results-list > .empty) {
-  background: var(--t-card); border-color: var(--t-border); color: var(--t-muted);
-}
-
-/* 가게를 골랐을 때 열리는 상세 칸 */
-.map-layout .map-shop-panel { background: var(--t-bg); border-color: var(--t-rule); color: var(--t-head); }
-.map-layout .map-shop-close { background: transparent; border-color: var(--t-border); color: var(--t-head); }
-.map-layout .map-shop-panel > h2 { color: var(--t-head); }
-.map-layout :is(.map-shop-address, .map-shop-summary) { color: var(--t-muted); }
-
-@media (max-width: 720px) {
-  .map-layout .map-selected-card { background: var(--t-bg); border-color: var(--t-rule); }
-  .map-layout :is(.map-results-heading, .map-results-list) { background: var(--t-bg); }
-}
-
-/* =========================================================
-   15) 옆가게 · 배리어프리 · 내 활동 화면의 밝은 박스 정리
-   원인: theme-lilac.css 와 visit-tools.css 등에 연보라·연노랑 바탕이 남아서
-         밝은 바탕 위에 밝은 글자(대비 약 1.3:1)가 됨 → 거의 안 보임
-   방법 ① theme-lilac 이 쓰는 변수 2개를 어두운 값으로 바꿈 (한 번에 여러 박스 해결)
-        ② 변수를 안 쓰고 색을 직접 적은 박스만 따로 지정
-   ========================================================= */
-.app-frame:has(.activity-page) {
-  /* theme-lilac.css 가 같은 선택자에 연보라 값을 넣어 둠 → 뒤에 불러오는 이 파일이 덮어씀
-     (모바일 아래 탭바도 이 안에 있어서 함께 바뀜) */
-  --sage: rgba(255, 255, 255, .05);
-  --soft-green: rgba(255, 255, 255, .05);
-  --activity-soft: rgba(255, 255, 255, .055);       /* 안내 박스 · 빈 칸 바탕 */
-  --activity-selected: rgba(233, 194, 127, .14);    /* 고른 숫자 카드 바탕 */
-}
-
-/* 안내 문장 박스 (옆가게 · 배리어프리 맨 위, 쿠폰 안내) */
-.activity-page :is(.feature-context, .loop-notice, .activity-empty) {
-  background: var(--activity-soft);
-  border: 1px solid var(--t-border);
-  border-left: 3px solid rgba(233, 194, 127, .6);   /* 왼쪽 금빛 선 = '안내'라는 표시 */
-  color: var(--t-muted);
-}
-.activity-page .activity-empty { border-left-width: 1px; border-style: dashed; }
-
-/* 작은 배지 ('시연 연결', '거리뷰 안내' 등) */
-.activity-page :is(.feature-badge, .demo-badge) {
-  background: rgba(233, 194, 127, .12);
-  border: 1px solid rgba(233, 194, 127, .4);
+.collage-query p { margin: 0; }
+.collage-query button {
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
   color: var(--t-accent);
 }
-
-/* 배리어프리: 입구 사진 설명 칸 (글자색이 진한 보라 #453645 로 박혀 있었음) */
-.activity-page .place-evidence {
-  background: var(--t-card); border-color: var(--t-border); color: var(--t-head);
-}
-.activity-page .place-evidence :is(p, small, span) { color: var(--t-muted); }
-
-/* 표 머리칸 */
-.activity-page th,
-.activity-page .feature-table-scroll thead th,
-.activity-page .loop-credit-summary thead { background: rgba(255, 255, 255, .06); color: var(--t-muted); }
-
-/* 내 활동: 맨 위 '나만의 동네를 모아보세요' 띠 → 밤 골목 사진과 같은 남색·보라 빛 */
-.activity-page .activity-profile {
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(233, 194, 127, .14), transparent 55%),
-    linear-gradient(120deg, #23213a, #1b1f33);
-  border-color: var(--t-border);
-}
-.activity-page .activity-profile :is(p, small, span) { color: var(--t-muted); }
-.activity-page .activity-profile .button { background: transparent; border: 1px solid var(--t-line); color: var(--t-head); }
-
-/* 내 활동: 숫자 카드 (고른 카드는 금빛 테두리) */
-.activity-page .activity-metrics button { background: var(--t-card); border-color: var(--t-border); color: var(--t-head); }
-.activity-page .activity-metrics button[aria-pressed="true"] {
-  background: var(--activity-selected); border-color: var(--t-accent);
+.collage-empty { padding-block: 18px 62px; }
+@media (max-width: 700px) {
+  .collage-stage {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-template-rows: repeat(36, minmax(0, 1fr));
+    height: clamp(690px, 132vw, 815px);
+  }
+  .collage-stage .collage-center { grid-area: 13 / 5 / 25 / 21; }
+  .collage-stage .collage-sewing { grid-area: 4 / 2 / 12 / 11; }
+  .collage-stage .collage-books { grid-area: 3 / 17 / 11 / 24; }
+  .collage-stage .collage-coffee { grid-area: 26 / 13 / 35 / 23; }
+  .collage-stage .detail-one { grid-area: 2 / 9 / 5 / 13; }
+  .collage-stage .detail-two { grid-area: 28 / 3 / 32 / 8; }
+  .collage-stage .detail-three { grid-area: 33 / 8 / 36 / 12; }
+  .collage-caption { align-content: start; flex-direction: column; gap: 0; padding-top: 5px; }
+  .collage-caption small { font-size: .71rem; }
+  .collage-stage .collage-center .collage-caption { padding-top: 7px; }
 }
 
-/* 지도에서 가게를 골랐을 때 열리는 상세 칸 (place-panel.css 의 초록·흰색 정리) */
-.map-layout :is(.place-meta, .place-hours-summary, .place-panel .map-shop-summary, .place-intro .place-note, .place-info-links span, .business-menu h3 span) { color: var(--t-muted); }
-.map-layout .place-hours-summary { color: var(--t-accent); }
-.map-layout .place-actions > a,
-.map-layout .place-actions > button { background: transparent; border: 1px solid var(--t-line); color: var(--t-head); }
-.map-layout .place-actions > a:first-child { background: var(--t-btn); border-color: var(--t-btn); color: var(--t-btn-fg); }
-.map-layout .place-tabs { background: var(--t-bg); border-bottom-color: var(--t-rule); }
-.map-layout .place-tabs > button { color: var(--t-muted); }
-.map-layout .place-tabs > button[aria-pressed="true"] { color: var(--t-head); }
-.map-layout .place-tabs > button[aria-pressed="true"]::after { background: var(--t-accent); }
-.map-layout .place-intro > section { border-bottom-color: var(--t-rule); }
-.map-layout .business-info dt { color: var(--t-muted); }
-.map-layout .business-info dd a { color: var(--t-accent); }
-.map-layout :is(.phone-copy, .place-more) { background: transparent; border-color: var(--t-line); color: var(--t-head); }
-.map-layout .place-info-links button { background: var(--t-card); border-color: var(--t-border); color: var(--t-head); }
-.map-layout :is(.business-sample, .place-content .no-photo, .place-photo-gallery img) { background: var(--t-card); color: var(--t-muted); }
-
-/* 모바일 아래 탭바: 지도 화면에서도 남색 바, 고른 메뉴는 금빛 */
-@media (max-width: 720px) {
-  .app-frame .nav-wrap .primary-nav { background: var(--t-nav); border-top-color: var(--t-rule); }
-  .app-frame .nav-wrap .primary-nav button { color: var(--t-nav-fg); }
-  .app-frame .nav-wrap .primary-nav button.active { background: rgba(233, 194, 127, .14); color: var(--t-nav-active); }
+.neighborhood-gazette > .local-journal {
+  --t-head: #302c24;
+  --t-accent: #493e30;
+  --t-muted: #575146;
+  width: 100%;
+  margin: 0;
+  padding: clamp(26px, 5vw, 72px) 0 clamp(54px, 8vw, 120px);
+  background: var(--journal-paper);
+  color: var(--t-head);
+}
+.local-journal .journal-inner {
+  width: min(1240px, calc(100% - clamp(40px, 12vw, 184px)));
+  margin: 0 auto;
+}
+.local-journal .journal-rule {
+  border-top: 1px solid #b8b2a6;
+  padding-top: 11px;
+  color: var(--t-muted);
+  font-size: .81rem;
+  letter-spacing: .035em;
+}
+.local-journal .journal-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr);
+  gap: clamp(36px, 7vw, 115px);
+  align-items: center;
+  margin: clamp(36px, 5.4vw, 76px) 0 clamp(46px, 7vw, 106px);
+}
+.local-journal .journal-feature { min-width: 0; }
+.local-journal .journal-feature > img {
+  display: block;
+  width: 89%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.local-journal .journal-feature h2 {
+  margin: clamp(20px, 2vw, 28px) 0 0;
+  font: 400 clamp(32px, 3.55vw, 54px)/1.24 var(--serif);
+  letter-spacing: -.055em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.local-journal .journal-feature h2 > span { display: block; }
+.local-journal .journal-invitation { max-width: 34ch; }
+.local-journal .journal-invitation p {
+  margin: 0;
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.local-journal .journal-invitation h3 {
+  margin: 31px 0 8px;
+  padding-top: 22px;
+  border-top: 1px solid #d6d1c6;
+  font: 500 clamp(20px, 1.6vw, 26px)/1.4 var(--serif);
+  letter-spacing: -.048em;
+}
+.local-journal .journal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 3px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--t-head);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.local-journal .journal-link:hover { color: #79532a; }
+.local-journal .journal-link:focus-visible { outline: 2px solid #694621; outline-offset: 3px; }
+.local-journal .journal-contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, .9vw, 14px);
+}
+.local-journal .journal-contact-sheet figure { margin: 0; min-width: 0; }
+.local-journal .journal-contact-sheet img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .local-journal .journal-inner { width: calc(100% - 40px); }
+  .local-journal .journal-spread { grid-template-columns: 1fr; gap: 26px; }
+  .local-journal .journal-feature > img { width: 92%; aspect-ratio: 1.45; }
+  .local-journal .journal-feature h2 {
+    font-size: clamp(26px, 5.7vw, 38px);
+  }
+  .local-journal .journal-invitation { max-width: 42ch; margin-left: 4%; }
+  .local-journal .journal-invitation h3 { margin-top: 14px; padding-top: 15px; }
+  .local-journal .journal-contact-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 
-/* 배리어프리: '거리뷰 원본 · 네이버 업체 정보' 링크 (진한 자주색이라 안 보였음) */
-.activity-page .place-evidence a { color: var(--t-card-accent); }
-
-/* 내 쿠폰: 네모난 흰 버튼 → 다른 화면과 같은 둥근 버튼, 제목과 간격 */
-.activity-page .activity-content .button.primary {
-  border-radius: var(--t-btn-radius); padding: 10px 18px; margin-top: 8px;
+.place-content .shop-coupon-panel {
+  display: grid;
+  gap: 22px;
+  padding-block: 22px 4px;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
-.activity-page .activity-content h3 { margin-top: 22px; }
-
-/* 지도 상세 칸 맨 아래 출처 링크 · 확인일 (초록색 직접 지정 → 밤 색) */
-.map-layout .business-source a { color: var(--t-accent); }
-.map-layout .business-source small { color: var(--t-muted); }
+.shop-coupon-stamps > h3,
+.shop-coupon-partners .partner-coupons > h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.shop-coupon-panel .stamp-card {
+  padding: 16px;
+  border-radius: var(--t-radius);
+  background: var(--paper);
+}
+.shop-stamp-progress, .shop-stamp-program { margin: 10px 0; color: var(--muted); }
+.shop-stamp-benefit { margin: 0; color: var(--t-accent); font-weight: 650; }
+.shop-coupon-terms { margin: 14px 0 0; }
+.shop-coupon-terms > div {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0,1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.shop-coupon-terms dt { color: var(--muted); }
+.shop-coupon-terms dd { margin: 0; }
+.shop-coupon-stamps > .button { margin-top: 8px; }
+.place-content .shop-coupon-partners .partner-coupons {
+  padding: 18px 0 0;
+  border-top: 1px solid var(--t-rule);
+}
+.shop-coupon-wallet {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--t-btn);
+  border-radius: var(--t-btn-radius);
+  background: var(--t-btn);
+  color: var(--t-btn-fg);
+  font: inherit;
+  cursor: pointer;
+}
+.shop-coupon-wallet:hover { background: var(--t-btn-hover); }

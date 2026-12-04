@@ -45,24 +45,26 @@
 .activity-content .access-route {margin-top:24px;border-radius:14px}
 .activity-content .activity-section {margin:0}
 .activity-content .wallet-ticket {border-radius:18px}
-.business-source {display:grid;gap:8px;margin-top:18px;font-size:1rem;line-height:1.7}
-.business-source a {text-decoration:underline;text-underline-offset:4px;color:#2d6456}
-.business-source small {font-size:.875rem;color:#52695d}
-/* Participation copy follows the gemstone cover's night palette. */
-.participation {position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:clamp(28px,5vw,64px);width:min(1200px,calc(100% - 112px));margin:72px auto;border:1px solid #5a655b;border-radius:28px;background:radial-gradient(ellipse at 100% 0,#2d4550 0,transparent 55%),linear-gradient(125deg,#1c2d38,#101e2b);color:#edf1df;overflow:hidden}
-.participation h2,.participation h3 {font-family:var(--serif);color:#f1f2e5;line-height:1.4}
-.participation h2 {font-size:clamp(2rem,4vw,3.5rem);margin:14px 0 24px;letter-spacing:-.035em}
-.participation h3 {font-size:1.75rem;margin:0 0 20px}
-.participation p {line-height:1.9;color:#cbd8cf;max-width:560px;font-size:1rem}
-.participation-kicker {font-size:.875rem!important;letter-spacing:.12em;color:#f2c56f!important}
-.participation .button {border-radius:28px;min-height:48px;margin-top:20px;padding:13px 22px;background:#f1bd62;color:#172a30;border-color:#f1bd62;font-size:1rem;font-weight:700}
-.participation .button.secondary {background:transparent;color:#e3ece1;border-color:#8a9e8c}
-.participation-evidence {border-left:1px solid #516361;padding-left:40px;position:relative;align-self:center}
-.participation-evidence ul {margin:20px 0;padding-left:20px;line-height:2;color:#d1dcd3;font-size:1rem}
-.participation-gem {position:absolute;right:0;top:-35px;font-size:3.5rem;color:#e9bd6e;animation:participation-twinkle 4s ease-in-out infinite}
-@keyframes participation-twinkle {0%,100%{opacity:.45;transform:scale(.9) rotate(-8deg)}50%{opacity:1;transform:scale(1.07) rotate(8deg)}}
-.taste-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-.taste-food {background:linear-gradient(125deg,#e7dfce,#c8d4c2)}
+.my-coupons .issued-coupons {margin-top:28px;padding-top:20px;border-top:1px solid var(--t-border)}
+.issued-coupons > h3 {margin:0 0 16px;font:500 1.25rem/1.4 var(--serif)}
+.issued-coupons .wallet-ticket h4 {margin:0;font-size:1.125rem}
+.stamp-wallet-intro {margin:0 0 20px;color:var(--t-muted);line-height:1.7;word-break:keep-all}
+.stamp-card-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.stamp-card {min-width:0;padding:20px;border:1px solid var(--t-border);border-radius:6px;background:var(--t-card)}
+.stamp-card-heading {display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.stamp-card-heading h3 {margin:0;color:var(--t-head);font:500 1.45rem/1.4 var(--serif)}
+.stamp-status {color:var(--t-muted);font-size:.9rem}
+.stamp-status.available {font-weight:700;color:var(--t-accent)}
+.stamp-balance {margin:16px 0 8px;font-size:1rem}
+.stamp-balance strong {font-size:1.35rem;font-variant-numeric:tabular-nums}
+.stamp-marks {display:grid;grid-template-columns:repeat(10,minmax(0,24px));gap:4px}
+.stamp-marks span {display:grid;place-items:center;aspect-ratio:1;border:1px dashed var(--t-line);border-radius:50%;font:700 .875rem/1 sans-serif}
+.stamp-marks .filled {border-style:solid;border-color:var(--t-accent);color:var(--t-btn-fg);background:var(--t-accent)}
+.stamp-benefit {margin:14px 0 0;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.stamp-code-button {min-height:44px;max-width:100%;margin:12px 0 0;padding:8px 14px;border:1px solid var(--t-line);border-radius:4px;background:transparent;color:var(--t-accent);font:inherit;cursor:pointer}
+.stamp-counter-code {display:grid;gap:4px;margin-top:12px;padding:12px;background:var(--activity-soft);color:var(--t-head)}
+.stamp-counter-code span {font-size:.875rem}
+.stamp-counter-code strong {font:600 clamp(1rem,2vw,1.25rem)/1.4 monospace;word-spacing:.1em}
 @media(max-width:720px) {
   .activity-dashboard {gap:18px}.activity-profile {display:block;padding:24px}.activity-profile .button {margin-top:22px}
   .activity-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.activity-metrics button {padding:18px;min-height:108px}
@@ -70,15 +72,5 @@
   .activity-view-tabs {margin-right:-8px}.activity-profile h2 {overflow-wrap:anywhere}
   .activity-visit > .entrance {padding:18px 12px}.activity-report-intro {padding:18px}
   .access-evidence-fields,.access-observations {grid-template-columns:minmax(0,1fr)}
-  .participation {grid-template-columns:minmax(0,1fr);gap:36px;width:calc(100% - 36px);margin:48px auto}
-  .participation-evidence {border-left:0;border-top:1px solid #516361;padding:28px 0 0}
-  .participation-gem {top:10px;font-size:2rem}.participation h3 {padding-right:30px;font-size:1.5rem}
-  .participation .button {max-width:100%;white-space:normal}
-  .taste-grid {grid-template-columns:minmax(0,1fr)}
   .gem-cover-art img {height:72%;object-position:100% 45%}
-  .gem-cover .sparkle-1 {left:64%;top:39%}
-  .gem-cover .sparkle-2 {left:69%;top:37%}
-  .gem-cover .sparkle-3 {left:48%;top:27%}
-  .gem-cover .sparkle-4,.gem-cover .sparkle-5 {display:none}
 }
-@media(prefers-reduced-motion:reduce) {.participation-gem {animation:none}}

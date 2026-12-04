@@ -5,16 +5,17 @@ const statusLabel = { pending: '수락 대기', accepted: '수락 완료', compl
 function ShopDetail({ shop, session, onPropose, busy }) {
   const [message, setMessage] = useState('');
   const own = session.shop;
-  const canPropose = own && shop.benefit && own.id !== shop.id && own.category !== shop.category && own.district === shop.district;
-  if (!shop.claimed || !own) return null;
+  if (!shop.claimed || !shop.benefit?.trim() || !own) return null;
+  const canPropose = own.benefit?.trim() && own.id !== shop.id && own.category !== shop.category && own.district === shop.district;
   return h('section', { className: 'page detail' },
     h('h2', null, '사장님 제휴'),
-    shop.benefit && h('div', { className: 'coupon-preview' }, h('span', null, '제휴 시 제공하는 혜택'), h('strong', null, shop.benefit)),
+    h('div', { className: 'coupon-preview' }, h('span', null, '제휴 시 제공하는 혜택'), h('strong', null, shop.benefit)),
     canPropose ? h('form', { onSubmit: e => { e.preventDefault(); onPropose(shop.id, message); } },
       h(Field, { label: '제안 메시지 (선택)' }, h('textarea', { value: message, maxLength: 200,
         placeholder: '예: 주말 산책 손님에게 서로의 가게를 소개해요.', onChange: e => setMessage(e.target.value) })),
       h(Button, { type: 'submit', disabled: busy }, '제휴 제안 보내기')) :
-      h('p', { className: 'muted' }, own.id === shop.id ? '내 가게입니다.' : '같은 동네에서 업종이 다른 가게에 제안할 수 있어요.'));
+      h('p', { className: 'muted' }, !own.benefit?.trim() ? '내 활동의 ‘내 제휴’에서 우리 가게 혜택을 먼저 등록해 주세요.' :
+        own.id === shop.id ? '내 가게입니다.' : '같은 동네에서 업종이 다른 가게에 제안할 수 있어요.'));
 }
 
 function SwapCard({ record, onAccept, onCoupon, busy }) {
@@ -27,17 +28,31 @@ function SwapCard({ record, onAccept, onCoupon, busy }) {
       h('div', null, h('span', null, '우리 가게 혜택'), h('strong', null, record.ownBenefit)),
       h('div', null, h('span', null, '이웃 가게 혜택'), h('strong', null, record.partnerBenefit))),
     record.status === 'pending' ?
-      (!record.isProposer && h(Button, { disabled: busy, onClick: () => onAccept(record.id) }, '제안 수락')) :
+      (!record.isProposer && record.ownBenefit?.trim() && record.partnerBenefit?.trim() && h(Button, { disabled: busy, onClick: () => onAccept(record.id) }, '제안 수락')) :
       h('div', { className: 'swap-progress' },
         h('p',null,'우리 매장에서 사용한 손님 쿠폰 '+record.redeemed+'건'),
         record.status==='accepted' && h(Button,{variant:'secondary',onClick:onCoupon},'매장 사용 확인')));
 }
 
 function PartnershipDashboard({session,gems,busy,run,refreshSession,findShop,openRedemption,setNotice,swaps}) {
+  const benefit = session.shop.benefit || '';
+  function saveBenefit(event) {
+    event.preventDefault();
+    const next = new FormData(event.currentTarget).get('benefit').trim();
+    run(async () => {
+      await api('/swaps/benefit',{shopId:session.shop.id,benefit:next});
+      await refreshSession();
+      setNotice('옆가게 제휴 혜택을 저장했어요.');
+    });
+  }
   return h('section', { className: 'activity-section' },
         h('div', { className: 'section-head' },
           h('h2', null, '내 제휴'),
           h(Button, { variant: 'secondary', disabled: busy, onClick: () => run(refreshSession) }, '새로고침')),
+        h('form', {className:'gem-form',onSubmit:saveBenefit},
+          h(Field,{label:'옆가게에서 소개받은 손님에게 제공할 혜택'},
+            h('input',{name:'benefit',key:session.shop.id+'-'+benefit,defaultValue:benefit,maxLength:80,required:true})),
+          h(Button,{type:'submit',variant:'secondary',disabled:busy},benefit?'제휴 혜택 수정':'제휴 혜택 등록')),
         gems.stats && h('p',{className:'coupon-preview'},session.shop.name+' · 가보고 싶어요 '+gems.stats.total+'명 (최근 7일 '+gems.stats.week+'명)'),
         swaps.length ? h('div', { className: 'swaps-list' }, swaps.map(record => h(SwapCard, {
               key: record.id, record, busy, onCoupon: openRedemption,
