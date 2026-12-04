@@ -31,6 +31,7 @@ const DB = {
   }
 };
 const port = Number(process.env.PORT || 10000);
+const host = '0.0.0.0';
 http.createServer(async (req, res) => {
   try {
     const parts = []; let bytes = 0;
