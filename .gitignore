@@ -4,4 +4,4 @@
 /.openai/
 /.env
 /.env.*
-/worker/approval-hash.json
+
