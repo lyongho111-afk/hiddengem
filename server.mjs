@@ -31,7 +31,7 @@ const DB = {
   }
 };
 const port = Number(process.env.PORT || 10000);
-const host = '127.0.0.1';
+const host = '0.0.0.0';
 http.createServer(async (req, res) => {
   try {
     const parts = []; let bytes = 0;
@@ -42,4 +42,4 @@ http.createServer(async (req, res) => {
     const cookies = response.headers.getSetCookie(); if (cookies.length) res.setHeader('Set-Cookie', cookies);
     res.writeHead(response.status); res.end(Buffer.from(await response.arrayBuffer()));
   } catch { res.writeHead(500).end('Request failed'); }
-}).listen(port, '127.0.0.1', () => console.log('http://localhost:' + port));
+}).listen(port, '0.0.0.0', () => console.log('http://localhost:' + port));
